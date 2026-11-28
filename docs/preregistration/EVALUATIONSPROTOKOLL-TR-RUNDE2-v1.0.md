@@ -1,7 +1,7 @@
 # UIQ — Evaluationsprotokoll Track-Record-Runde 2 (v1.0)
 
 **Datum:** 28.11.2026
-**Status:** Entwurf zur Prüfung durch den Reviewer (ChatGPT), überarbeitet nach Review vom 28.11.2026 (Vorfassung SHA-256 `41b07332…`). Wird vor jeder Ergebnisöffnung committet; danach nur Nachträge mit Datum.
+**Status:** Entwurf zur Prüfung durch den Reviewer (ChatGPT), überarbeitet nach den Reviews vom 28.11.2026 (Vorfassungen SHA-256 `41b07332…`, `d1a089f5…`). Wird vor jeder Ergebnisöffnung committet; danach nur Nachträge mit Datum.
 **Zweck:** Regelt die **organisatorische Durchführung** der präregistrierten Auswertung: Referenzstände, Blindheit, Rollen, Laufprotokoll, Umgang mit Ausfällen, Ablauf der Ergebnisöffnungen, Berichtsgliederung, Änderungsregeln. Dieses Protokoll schafft **keine** neue Auswertung, keinen neuen Endpunkt und keine Entscheidungsregel.
 
 ## 1. Rangfolge und Referenzstände
@@ -56,7 +56,8 @@ Datei `LAUFPROTOKOLL-TR-RUNDE2.md` in `regime-test/docs/preregistration/`, nur a
 - Datum und Uhrzeit, ausführende Person, Anlass
 - Modus (`blind`, `exploratory`, `confirmatory`) und `--asof`
 - Code-Referenz (Commit, `script_sha256` aus der Ausgabe)
-- Hashes aus `provenance`: Backup, Kursdatei, Gate-Tabelle, Präregistrierung
+- Hashes aus `provenance`: Backup, Kursdatei, Gate-Quelldatei (`gates_from_sha256`), Gate-Tabelle, Präregistrierung
+- Ablagepfade von Backup und Kursdatei
 - SHA-256 und Ablageort der Ausgabe
 
 Ausgaben von `exploratory`- und `confirmatory`-Läufen werden unverändert in `uiq-archive/audits/trackrecord-runde2/` abgelegt (privat), zusammen mit dem verwendeten Backup und der Kursdatei samt Metadaten.
@@ -66,9 +67,18 @@ Ausgaben von `exploratory`- und `confirmatory`-Läufen werden unverändert in `u
 1. **Bei Fälligkeit** (ca. 06.01.2027 für h7-30, ca. 09.02.2027 für h30): Blindlauf zur Datenqualität (auswertbare Tage, Ausschlüsse, noData, `pending`), Eintrag im Laufprotokoll. Das zu diesem Zeitpunkt aktuelle tr-Backup wird mit SHA-256 nach `uiq-archive` kopiert. **Keine Renditen, keine Kursdatei.**
 2. **Nach Ende der Stichprobe** (60. auswertbarer Tag, spätestens 26.02.2027, plus Fälligkeit): Das dann aktuelle tr-Backup wird ebenso eingefroren. Die Kursdatei wird gemäß §5a Nr. 10 ausschließlich **einmalig** für alle benötigten Ticker und RSP geladen und mit SHA-256 und Metadaten eingefroren. Auch die deskriptive und die sekundäre Auswertung verwenden ausschließlich diese Kursdatei; die früher archivierten Backups werden nachträglich mit ihr ausgewertet. Es wird keine separate Zwischen-Kursdatei beschafft.
 3. Eintrag im Laufprotokoll vor jedem Lauf.
-4. Läufe mit `--mode confirmatory`: deskriptive h7-30-Auswertung und h30 auf dem jeweils archivierten Backup mit `--asof 2026-12-21`; Hauptauswertung auf dem Backup nach Stichprobenende ohne Einschränkung. Der technische Skriptmodus `confirmatory` bezeichnet nur die Auswertung der präregistrierten Stichprobe ab 09.11.2026. Er verleiht einer Zwischen- oder Sekundärauswertung keinen konfirmatorischen Aussagewert: Die h7-30-Tage-Auswertung bleibt rein deskriptiv, h30 bleibt sekundär und nicht entscheidungsrelevant, und aus diesen Zwischenständen werden keine vorgezogenen Go-/No-Go-Schlüsse gezogen.
+4. Läufe mit `--mode confirmatory`: deskriptive h7-30-Auswertung und h30 auf dem jeweils archivierten Backup mit `--asof 2026-12-21`; Hauptauswertung auf dem Backup nach Stichprobenende ohne Einschränkung. Der technische Skriptmodus `confirmatory` bezeichnet nur die Auswertung der präregistrierten Stichprobe ab 09.11.2026. Er verleiht einer Zwischen- oder Sekundärauswertung keinen konfirmatorischen Aussagewert: Die h7-30-Tage-Auswertung bleibt rein deskriptiv, h30 bleibt sekundär und nicht entscheidungsrelevant, und aus diesen Zwischenständen werden keine vorgezogenen Go-/No-Go-Schlüsse gezogen. Die bei diesen Läufen ausgegebenen Teststatistiken und p-Werte werden bei h7-30 ausschließlich deskriptiv und bei h30 ausschließlich sekundär interpretiert; sie begründen keine zusätzliche Hypothesenprüfung und keine vorgezogene Entscheidungsregel.
 5. Ausgabe ablegen, ihren SHA-256 im Laufprotokoll eintragen, Bericht nach Abschnitt 7 schreiben.
 6. Bericht durch den Reviewer prüfen lassen, insbesondere darauf, dass keine Aussage über das hinausgeht, was die jeweilige Auswertung laut Abschnitt 2 tragen darf.
+
+**Verbindliche Reihenfolge bei jedem Lauf:**
+
+1. Backup unverändert kopieren.
+2. SHA-256 bilden und Ablage im Laufprotokoll dokumentieren (bei Läufen mit Renditen ebenso die Kursdatei).
+3. Erst danach den Auswertungslauf durchführen.
+4. Vor dem Lesen der Ausgabe den Laufprotokolleintrag vervollständigen, soweit es sich nicht um einen Blindlauf handelt.
+
+Ein Backup wird nie erst nach einer Ergebnisöffnung archiviert.
 
 ## 7. Gliederung der Berichte
 
@@ -105,7 +115,7 @@ Beobachtete Ergebnisse und statistisch belastbare Aussagen werden in jedem Beric
 
 (keine)
 
-## Änderungen gegenüber der Vorfassung `41b07332…` (Review 28.11.2026)
+## Änderungen gegenüber den Vorfassungen `41b07332…` und `d1a089f5…` (Reviews 28.11.2026)
 
 | Punkt | Stelle | Änderung |
 |---|---|---|
@@ -113,3 +123,6 @@ Beobachtete Ergebnisse und statistisch belastbare Aussagen werden in jedem Beric
 | 2 h30 | §2 | Wegfall bei < 30 auswertbaren Tagen ausdrücklich, kein Ersatzzeitraum, keine Reduktion der Mindestzahl |
 | 3 Modus und Aussagekraft | §6 Schritt 4 | technischer Modus `confirmatory` ≠ konfirmatorischer Aussagewert |
 | 4 Ausgabe-Hash | §5, §6 Schritt 5, Laufprotokoll | SHA-256 der Ergebnisdatei |
+| 5 Ablagepfade, Gate-Quelldatei (2. Review) | §5, Laufprotokoll | Spalten Backup-Ablage, Kursdatei-Ablage, Gate-Quelldatei-SHA-256 |
+| 6 p-Werte (2. Review) | §6 Schritt 4 | Teststatistiken und p-Werte bei h7-30 nur deskriptiv, bei h30 nur sekundär |
+| 7 Reihenfolge (2. Review) | §6 | Kopieren → Hash und Ablage → Lauf → Protokolleintrag vor dem Lesen |
