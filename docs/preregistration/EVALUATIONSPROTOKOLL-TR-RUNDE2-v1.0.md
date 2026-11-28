@@ -1,7 +1,7 @@
 # UIQ — Evaluationsprotokoll Track-Record-Runde 2 (v1.0)
 
 **Datum:** 28.11.2026
-**Status:** Entwurf zur Prüfung durch den Reviewer (ChatGPT). Wird vor jeder Ergebnisöffnung committet; danach nur Nachträge mit Datum.
+**Status:** Entwurf zur Prüfung durch den Reviewer (ChatGPT), überarbeitet nach Review vom 28.11.2026 (Vorfassung SHA-256 `41b07332…`). Wird vor jeder Ergebnisöffnung committet; danach nur Nachträge mit Datum.
 **Zweck:** Regelt die **organisatorische Durchführung** der präregistrierten Auswertung: Referenzstände, Blindheit, Rollen, Laufprotokoll, Umgang mit Ausfällen, Ablauf der Ergebnisöffnungen, Berichtsgliederung, Änderungsregeln. Dieses Protokoll schafft **keine** neue Auswertung, keinen neuen Endpunkt und keine Entscheidungsregel.
 
 ## 1. Rangfolge und Referenzstände
@@ -18,7 +18,7 @@
 
 ## 2. Auswertungszeitpunkte (aus der Präregistrierung, §2 und §6)
 
-| frühestens | Auswertung | Signaltage | Status |
+| frühestens fällig | Auswertung | Signaltage | Status |
 |---|---|---|---|
 | ca. 06.01.2027 | h7, 30 Tage | 09.11.–21.12.2026 (30 Handelstage) | **deskriptiv**, kein Urteil |
 | ca. 09.02.2027 | h30, 30 Tage | 09.11.–21.12.2026 | **sekundär**; nur berichtet bei ≥ 30 auswertbaren Tagen mit reifem h30-Horizont |
@@ -26,7 +26,8 @@
 
 - Die Entscheidungsregel ist ausschließlich die aus §6 der Präregistrierung.
 - Jede Auswertung nach diesen Zeitpunkten oder mit anderen Fragestellungen (z. B. 90-Tage-Betrachtung, ökonomischer Mehrwert, Regimeabhängigkeit, Robustheit) ist **explorativ**, wird so benannt und ändert die konfirmatorische Entscheidung nicht.
-- Hinweis zu h30: Der Zeitraum 09.11.–21.12. umfasst genau 30 Handelstage. Sind davon weniger als 30 auswertbar (z. B. wegen nicht randomisierbarer Stress-Tage), wird h30 laut §5 Nr. 2 nicht berichtet. Es wird kein Ersatzzeitraum gewählt.
+- Die Zeitpunkte bezeichnen die **früheste Fälligkeit**, nicht den Tag, an dem Ergebnisse geöffnet werden müssen. Weil die Kursdatei laut §5a Nr. 10 erst nach Ende der Stichprobe geladen wird, werden **alle** Auswertungen — auch die deskriptive 30-Tage-Auswertung und h30 — erst danach gerechnet (Abschnitt 6).
+- h30: Der Zeitraum 09.11.–21.12. umfasst genau 30 Handelstage. Werden weniger als 30 auswertbare Tage mit reifem h30-Horizont erreicht, entfällt die h30-Auswertung vollständig. Es wird weder ein Ersatzzeitraum gewählt noch die Mindestzahl nachträglich reduziert.
 
 ## 3. Blindheit als dokumentierte Selbstbindung
 
@@ -56,17 +57,17 @@ Datei `LAUFPROTOKOLL-TR-RUNDE2.md` in `regime-test/docs/preregistration/`, nur a
 - Modus (`blind`, `exploratory`, `confirmatory`) und `--asof`
 - Code-Referenz (Commit, `script_sha256` aus der Ausgabe)
 - Hashes aus `provenance`: Backup, Kursdatei, Gate-Tabelle, Präregistrierung
-- Ablageort der Ausgabe
+- SHA-256 und Ablageort der Ausgabe
 
 Ausgaben von `exploratory`- und `confirmatory`-Läufen werden unverändert in `uiq-archive/audits/trackrecord-runde2/` abgelegt (privat), zusammen mit dem verwendeten Backup und der Kursdatei samt Metadaten.
 
 ## 6. Ablauf einer Ergebnisöffnung
 
-1. Fälligkeit nach Abschnitt 2 erreicht; Blindlauf zeigt die erwartete Zahl auswertbarer Tage ohne `pending`.
-2. Eingangsdaten einfrieren: aktuelles tr-Backup und Kursdatei (`fetch_prices.py`, §5a Nr. 10) mit SHA-256 nach `uiq-archive` kopieren. Für die deskriptive 30-Tage-Auswertung wird eine eigene, als „Zwischenstand“ gekennzeichnete Kursdatei eingefroren; die konfirmatorische Auswertung verwendet die einmal nach Ende der Stichprobe geladene Kursdatei.
-3. Eintrag im Laufprotokoll.
-4. Lauf `--mode confirmatory` mit `--asof` gleich dem letzten Signaltag des jeweiligen Zeitraums (30-Tage-Auswertung: `--asof 2026-12-21`). Bei unvollständiger Stichprobe gibt das Skript Zahlen, aber kein Urteil aus.
-5. Ausgabe ablegen, Hashes notieren, Bericht nach Abschnitt 7 schreiben.
+1. **Bei Fälligkeit** (ca. 06.01.2027 für h7-30, ca. 09.02.2027 für h30): Blindlauf zur Datenqualität (auswertbare Tage, Ausschlüsse, noData, `pending`), Eintrag im Laufprotokoll. Das zu diesem Zeitpunkt aktuelle tr-Backup wird mit SHA-256 nach `uiq-archive` kopiert. **Keine Renditen, keine Kursdatei.**
+2. **Nach Ende der Stichprobe** (60. auswertbarer Tag, spätestens 26.02.2027, plus Fälligkeit): Das dann aktuelle tr-Backup wird ebenso eingefroren. Die Kursdatei wird gemäß §5a Nr. 10 ausschließlich **einmalig** für alle benötigten Ticker und RSP geladen und mit SHA-256 und Metadaten eingefroren. Auch die deskriptive und die sekundäre Auswertung verwenden ausschließlich diese Kursdatei; die früher archivierten Backups werden nachträglich mit ihr ausgewertet. Es wird keine separate Zwischen-Kursdatei beschafft.
+3. Eintrag im Laufprotokoll vor jedem Lauf.
+4. Läufe mit `--mode confirmatory`: deskriptive h7-30-Auswertung und h30 auf dem jeweils archivierten Backup mit `--asof 2026-12-21`; Hauptauswertung auf dem Backup nach Stichprobenende ohne Einschränkung. Der technische Skriptmodus `confirmatory` bezeichnet nur die Auswertung der präregistrierten Stichprobe ab 09.11.2026. Er verleiht einer Zwischen- oder Sekundärauswertung keinen konfirmatorischen Aussagewert: Die h7-30-Tage-Auswertung bleibt rein deskriptiv, h30 bleibt sekundär und nicht entscheidungsrelevant, und aus diesen Zwischenständen werden keine vorgezogenen Go-/No-Go-Schlüsse gezogen.
+5. Ausgabe ablegen, ihren SHA-256 im Laufprotokoll eintragen, Bericht nach Abschnitt 7 schreiben.
 6. Bericht durch den Reviewer prüfen lassen, insbesondere darauf, dass keine Aussage über das hinausgeht, was die jeweilige Auswertung laut Abschnitt 2 tragen darf.
 
 ## 7. Gliederung der Berichte
@@ -103,3 +104,12 @@ Beobachtete Ergebnisse und statistisch belastbare Aussagen werden in jedem Beric
 ## 10. Nachträge
 
 (keine)
+
+## Änderungen gegenüber der Vorfassung `41b07332…` (Review 28.11.2026)
+
+| Punkt | Stelle | Änderung |
+|---|---|---|
+| 1 Kursdatei | §2, §6 Schritte 1–4 | keine Zwischen-Kursdatei; alle Auswertungen nach Stichprobenende mit der einen Kursdatei (§5a Nr. 10); bei Fälligkeit nur Blindlauf und Backup-Freeze |
+| 2 h30 | §2 | Wegfall bei < 30 auswertbaren Tagen ausdrücklich, kein Ersatzzeitraum, keine Reduktion der Mindestzahl |
+| 3 Modus und Aussagekraft | §6 Schritt 4 | technischer Modus `confirmatory` ≠ konfirmatorischer Aussagewert |
+| 4 Ausgabe-Hash | §5, §6 Schritt 5, Laufprotokoll | SHA-256 der Ergebnisdatei |

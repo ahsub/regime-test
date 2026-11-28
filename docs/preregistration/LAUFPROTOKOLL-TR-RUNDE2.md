@@ -5,8 +5,8 @@
 
 ## Einträge
 
-| Nr. | Datum, Uhrzeit | Person | Anlass | Modus | `--asof` | Code (Commit / `script_sha256`) | Backup-SHA-256 | Kursdatei-SHA-256 | Gate-Tabelle-SHA-256 | Präreg-SHA-256 | Ablage der Ausgabe |
-|---|---|---|---|---|---|---|---|---|---|---|---|
+| Nr. | Datum, Uhrzeit | Person | Anlass | Modus | `--asof` | Code (Commit / `script_sha256`) | Backup-SHA-256 | Kursdatei-SHA-256 | Gate-Tabelle-SHA-256 | Präreg-SHA-256 | Ausgabe-SHA-256 | Ablage der Ausgabe |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
 
 ## Vorfälle und Ausfälle
 
