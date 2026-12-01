@@ -1,6 +1,6 @@
 # H21 – Nachweisstand Morningstar-Historie (§4.2) und GEX (§2.3)
 
-**Stand:** 02.12.2026, Rev. 3 (Rev. 2: Korrekturen nach Review des Commits `4d736b5`; Rev. 3: Versionsbezug aktualisiert) · **Bezug:** H21.6 (Prüf-Branch `h21-faktorrotation-entwurf`, Commit `1ae4e6d`; Präregistrierungstext von H21.6 nach diesem Commit nur im Revisionseintrag präzisiert) · **Status:** Arbeitsdokument, kein Teil der Präregistrierung, keine Freeze-Entscheidung
+**Stand:** 02.12.2026, Rev. 4 (Rev. 2: Korrekturen nach Review des Commits `4d736b5`; Rev. 3: Versionsbezug aktualisiert; Rev. 4: Versandnachweis §6) · **Bezug:** H21.6 (Prüf-Branch `h21-faktorrotation-entwurf`, Commit `1ae4e6d`; Präregistrierungstext von H21.6 nach diesem Commit nur im Revisionseintrag präzisiert) · **Status:** Arbeitsdokument, kein Teil der Präregistrierung, keine Freeze-Entscheidung
 
 **Abgrenzung (Stand dieses Dokuments):**
 - keine GEX-Werte ausgewertet (nur Prüfsummenvergleich, §2.2);
@@ -126,3 +126,17 @@ Festgelegt von Axel nach Empfehlung des Reviewers (ChatGPT, 02.12.2026):
 **Reihenfolge:** (1) Commit dieses Dokuments → (2) Versand beider Anfragen (durch Axel) → (3) Antworten dokumentieren und an den Anforderungen aus §2.3 und §4.2 der Präregistrierung bewerten → (4) erst danach die offenen Datenquellenpunkte der Freeze-Checkliste (§11) entscheiden.
 
 **Optional:** weitere GEX-Abzüge in größeren Abständen (z. B. monatlich bis zum Freeze) mit demselben Prüfsummenverfahren, um das Beobachtungsfenster für Revisionen zu verlängern.
+
+## 6. Versandnachweis (02.12.2026)
+
+Versand aus dem Gmail-Konto von Axel nach seiner ausdrücklichen Freigabe vom 02.12.2026, rund 00:52 Uhr MEZ (01.12.2026, rund 23:52 UTC). Inhaltliche Bewertung von Antworten folgt in einem eigenen Nachtrag.
+
+| Empfänger | Herkunft der Adresse | Inhalt der versandten Fassung | Gmail-Nachrichten-ID |
+|---|---|---|---|
+| Morningstar Indexes, `indexes@morningstar.com` | Kontaktangabe im Factsheet des Index (Stand 31.10.2026) | Wortlaut von Abschnitt 3, **acht Fragen** (Frage 8 nach Review vom 02.12.2026), Betreff „Morningstar US Dividend and Buyback Index (F00000ZE65) – methodology applicable to historical index levels“ | `1a2340675074c1df` |
+| SqueezeMetrics, `support@sqzme.co` | Kontaktseite `squeezemetrics.com/monitor/contact` und Support-Link in `squeezemetrics.com/monitor/docs` (beide am 02.12.2026 abgerufen; dort zusätzlich genannt: press@ und sales@sqzme.co) | Wortlaut von Abschnitt 4, **drei Fragen** wortgleich; Abweichung: Die Datei wird als Pfadangabe genannt („the public file DIX.csv from squeezemetrics.com (path /monitor/static/DIX.csv)“) statt als vollständige URL | `1a2340677abdd13d` |
+
+**Versandabweichung SqueezeMetrics:** Nach dem Eintragen des Empfängers enthielt der gespeicherte Entwurf an Stelle der URL eine Google-Weiterleitungsadresse (`https://www.google.com/url?q=…`). Dieser Entwurf wurde **nicht versandt und gelöscht**. Versandt wurde eine neu erstellte Fassung mit der Pfadangabe; die drei Fragen sind wortgleich mit Abschnitt 4.
+
+**Bewertungsregel für Antworten (unverändert, §5):** Eine ausweichende oder unvollständige Antwort gilt nicht als Nachweis. Antworten werden als eigener Nachtrag dokumentiert und an §2.3 bzw. §4.2 der Präregistrierung (H21.6) bewertet, bevor über die Freeze-Checkliste entschieden wird.
+
