@@ -113,7 +113,26 @@ Beobachtete Ergebnisse und statistisch belastbare Aussagen werden in jedem Beric
 
 ## 10. Nachträge
 
-(keine)
+### Nachtrag 1 (01.12.2026) — Ablage des tr-Backups im privaten Archiv
+
+**Status:** Entwurf zur Prüfung durch den Reviewer (ChatGPT), 3. Fassung nach den Reviews vom 01.12.2026. Gilt erst ab dem Merge der zugehörigen Änderung in `ko-aggregator` (Prüf-Branch `fix/tr-backup-uiq-archive`); bis dahin gilt der bisherige Text unverändert. Dieses Protokoll vor dem Nachtrag: SHA-256 `7716675675995ee92632218d2614908255e6b3aef3d1bb83fc0945833a2a44e2`.
+
+**Anlass (belegt):** Der Nachtlauf `market-aggregator` #403 und der Workflow `TR-Backup (Samstag)` #11 vom 28.11.2026 scheiterten beim Push mit `GH001: Large files detected`. `backups/tr_backup_latest.json` hatte die GitHub-Dateigrenze von 100 MiB überschritten (21.11.2026: 104,7 MB; Zuwachs ca. 6,6 MB je Woche). Das wöchentliche Backup vom 28.11.2026 wurde dadurch nirgends abgelegt.
+
+**Was sich ändert:** Ablageort und Form des wöchentlichen Backups sowie die Fehlerbehandlung bei seiner Erzeugung (Nr. 1a). Präregistrierung, Skript `runde2_eval.py`, Messgrößen, Zeitpunkte, Entscheidungsregel und alle übrigen Abschnitte bleiben unverändert.
+
+1. **Erzeugung (`tr_backup.py` v1.2.1):** Das Backup wird wie bisher als unkomprimiertes JSON erzeugt (Original). Unmittelbar danach entstehen eine verlustfreie gzip-Kopie `tr_backup_<STAMP>.json.gz` und eine Metadatendatei `tr_backup_<STAMP>.meta.json` (`STAMP` = Exportzeitpunkt UTC). Die Metadaten enthalten SHA-256 und Größe des Originals (`json_sha256`, `json_bytes`) und der gzip-Datei (`gz_sha256`, `gz_bytes`). Vor dem Schreiben der Metadaten wird die gzip-Datei dekomprimiert und gegen den SHA-256 des Originals geprüft.
+1a. **Fehlerbehandlung:** Ein fälliges, aber fehlgeschlagenes Backup beendet den Backup-Schritt mit Exit 1 (bisher Exit 0 mit Warnung). Teilweise fehlgeschlagene Einzelabrufe (`failedKeys`) bleiben wie bisher Warnungen; sie stehen im Backup (`failedKeys`) und in den Metadaten (`failedKeyCount`). Dateien gleichen Namens werden nicht überschrieben; ein Namenskonflikt bricht die Erzeugung ab.
+2. **Ablage (`archive_tr_backup.sh`):** gzip-Datei und Metadaten werden in `uiq-archive` unter `backups/tr/` abgelegt (privat). Vorhandene Dateien werden nie überschrieben. Das Original wird nicht mehr in `ko-aggregator` committet. `backups/tr_backup_latest.json` wird aus dem aktuellen Repo-Stand von `ko-aggregator` **nur** entfernt, wenn der Archivierungsschritt die private Ablage bestätigt (`archived=true`). Schlägt die private Ablage fehl, bleibt die öffentliche Datei unverändert stehen. War ein Backup fällig, liegt aber keine gzip-Datei vor, meldet der Archivierungsschritt einen Fehler statt „nichts zu archivieren“. Die öffentliche Git-Historie (Stände bis 21.11.2026) bleibt unverändert.
+3. **Zu Abschnitt 3 (Blindheit):** Nach der ersten erfolgreich bestätigten privaten Archivierung wird das jeweils neu erzeugte Backup nicht mehr in den aktuellen Stand des öffentlichen Repositorys übernommen. Die bisherige Datei `backups/tr_backup_latest.json` wird erst im Zuge dieser erfolgreichen Archivierung aus dem aktuellen Repo-Stand entfernt. Die bereits vorhandene öffentliche Git-Historie bleibt unverändert. Die Selbstbindung gilt unverändert; Regel 1 umfasst auch die Archivdateien `tr_backup_*.json.gz` und jede daraus dekomprimierte Datei.
+4. **Zu Abschnitt 6 (Freeze bei Fälligkeit und nach Stichprobenende):**
+   - „Aktuelles tr-Backup“ ist das zum Freeze-Zeitpunkt jüngste Paar aus gzip-Datei und Metadaten in `uiq-archive/backups/tr/` (nach `STAMP`). Soll ein tagesaktueller Stand verwendet werden, wird vorher ein Lauf mit `force_backup=true` ausgelöst und dessen Paar verwendet; das wird im Laufprotokoll vermerkt.
+   - Schritt „Backup unverändert kopieren“: gzip-Datei und Metadaten werden unverändert nach `uiq-archive/audits/trackrecord-runde2/` kopiert.
+   - Danach, vor jedem Lauf: (a) SHA-256 der gzip-Datei gegen `gz_sha256` prüfen; (b) dekomprimieren; (c) SHA-256 der dekomprimierten Datei gegen `json_sha256` prüfen. Weicht ein Wert ab, wird nicht ausgewertet; der Befund wird als Vorfall im Laufprotokoll vermerkt.
+   - Als Backup-Hash im Laufprotokoll gilt `json_sha256` (unkomprimiertes Original). Zusätzlich werden `gz_sha256`, Archivpfad und Commit in `uiq-archive` eingetragen.
+   - `runde2_eval.py` erhält die dekomprimierte Datei. Der Wert `provenance.backup_sha256` der Ausgabe muss `json_sha256` entsprechen; andernfalls wird die Ausgabe verworfen und der Vorfall vermerkt.
+5. **Vorfall nach Abschnitt 8:** Das Backup vom 28.11.2026 fehlt. Es wird nicht nachträglich erzeugt oder rekonstruiert. Die Track-Record-Daten selbst liegen weiterhin in der Cloudflare-KV; ein späteres Backup enthält deren dann aktuellen Stand und ersetzt das fehlende historische Backup nicht. Eintrag im Laufprotokoll durch Axel.
+6. **Akzeptiertes Restrisiko:** Endet ein Lauf nach der Erzeugung, aber vor der bestätigten privaten Ablage (Runner-Ausfall, Archiv nicht erreichbar, Push abgewiesen), ist genau dieser Stand verloren. Ein späterer Lauf mit `force_backup` erzeugt einen neuen Stand, nicht den verlorenen. Ein Rückfallweg über GitHub-Artefakte wird bewusst nicht verwendet, weil Artefakte eines öffentlichen Repositorys für jeden angemeldeten GitHub-Nutzer abrufbar sind. Ein solcher Ausfall wird als Vorfall nach Abschnitt 8 vermerkt.
 
 ## Änderungen gegenüber den Vorfassungen `41b07332…`, `d1a089f5…` und `85ab7556…` (Reviews 28.11.2026)
 
