@@ -1,6 +1,6 @@
 # H21 – Nachweisstand Morningstar-Historie (§4.2) und GEX (§2.3)
 
-**Stand:** 02.12.2026 · **Bezug:** H21.5 (Prüf-Branch `h21-faktorrotation-entwurf`, Commit `5debe94`) · **Status:** Arbeitsdokument, kein Teil der Präregistrierung, keine Freeze-Entscheidung
+**Stand:** 02.12.2026, Rev. 2 (Korrekturen nach Review des Commits `4d736b5`) · **Bezug:** H21.5 (Prüf-Branch `h21-faktorrotation-entwurf`, Commit `5debe94`) · **Status:** Arbeitsdokument, kein Teil der Präregistrierung, keine Freeze-Entscheidung
 
 **Abgrenzung (Stand dieses Dokuments):**
 - keine GEX-Werte ausgewertet (nur Prüfsummenvergleich, §2.2);
@@ -28,8 +28,8 @@ Eine Fassung der Konstruktionsregeln aus dem Auflagejahr 2017 wurde nicht gefund
 
 ### 1.2 Was die Dokumente belegen
 
-- **Alte Methodik (April 2020):** Auswahl bis **90 %** der aggregierten Total Shareholder Payout Dollars des Morningstar US Market Index; Eignung TSY > 0,1 %; Gewichtung nach Total Shareholder Payout Dollars; Cap 4,9 % je Wertpapier; keine Sektorgrenzen; Rekonstitution jährlich (dritter Freitag im Juni), Rebalancing quartalsweise.
-- **Methodikänderung Dezember 2022** (Rulebook August 2025, Anhang 1; Ankündigung vom 17.11.2022): Yield-Trap-Filter (Ausschluss der obersten 5 %), Auswahl nach Adjusted Shareholder Yield (75 % Dividende, 25 % Rückkauf) statt Total Shareholder Yield, Abdeckung 50 % statt 90 %, Sektorgrenzen ±5 Prozentpunkte. Außerplanmäßige Rekonstitution im Dezember 2022. **Ein genaues Datum nennt keines der Dokumente.**
+- **Alte Methodik (April 2020):** Auswahl bis **90 %** der aggregierten Total Shareholder Payout Dollars des Morningstar US Market Index; Eignung TSY > 0,1 %; Gewichtung nach Total Shareholder Payout Dollars; Cap 4,9 % je Wertpapier; im Rulebook April 2020 werden keine Sektorgrenzen genannt; Rekonstitution jährlich (dritter Freitag im Juni), Rebalancing quartalsweise.
+- **Methodikänderung Dezember 2022** (Rulebook August 2025, Anhang 1; Ankündigung vom 17.11.2022): Yield-Trap-Filter (Ausschluss der obersten 5 %; **Kriterium uneinheitlich dokumentiert:** die Ankündigung vom 17.11.2022 nennt die obersten 5 % nach Dividendenrendite, das Rulebook August 2025 die obersten 5 % nach Total Shareholder Yield – aus den Dokumenten nicht entscheidbar, Frage 8 der Anfrage), Auswahl nach Adjusted Shareholder Yield (75 % Dividende, 25 % Rückkauf) statt Total Shareholder Yield, Abdeckung 50 % statt 90 %, Sektorgrenzen ±5 Prozentpunkte. Außerplanmäßige Rekonstitution im Dezember 2022. **Ein genaues Datum nennt keines der Dokumente.**
 - **Weitere Änderung innerhalb des H21-Fensters:** „Prior to December 22, 2025, the constituent-level cap was applied at the security level“ – seit 22.12.2025 gilt der Cap je Unternehmen (Rulebook August 2025, Fußnote 2).
 - **Rückgerechnete Historie:** Auflage 25.09.2017; Performance-Beginn 19.06.2006 „when the first back-tested index value was calculated“ (beide Rulebooks). Die Indexseite nennt dagegen 16.06.2006 als Performance-Beginn – **Widerspruch von drei Kalendertagen**, ungeklärt.
 - **Behandlung der Historie nach Dezember 2022:** Die Ankündigung spricht von einem Backtest der neuen Regeln („back-test period“, „simulated returns“, hypothetische Indexrendite zum 30.09.2022). Ob die **offizielle** Reihe vor Dezember 2022 nach neuer Methodik neu berechnet oder die alte Live-Reihe beibehalten und verkettet wurde, steht in keinem der Dokumente.
@@ -62,7 +62,7 @@ Eine Fassung der Konstruktionsregeln aus dem Auflagejahr 2017 wurde nicht gefund
 
 - **Vergleich zweier zeitlich getrennter Abzüge:** Snapshot im Repo `data/raw/squeezemetrics/2026-08-30/DIX.csv` (SHA-256 der Datei `e2d4898d…`, 3.855 Datenzeilen bis 28.08.2026) gegen den Abruf vom 02.12.2026 (3.920 Datenzeilen bis 01.12.2026, ETag `"6b0f5192-36ea5"`).
 - **Verfahren:** SHA-256 über alle Zeilen mit Datum ≤ 28.08.2026, CR entfernt, Zeilen mit `\n` verbunden; einmal über alle Spalten, einmal nur über (Datum, GEX). Berechnung im Browser für den aktuellen Abruf, lokal für den Snapshot.
-- **Ergebnis:** beide Prüfsummen identisch (alle Spalten `29a04828…`, nur GEX `04fc13ee…`). **Zwischen 30.08. und 02.12.2026 wurde keiner der 3.855 historischen Werte geändert.**
+- **Ergebnis:** beide Prüfsummen identisch (alle Spalten `29a04828…`, nur GEX `04fc13ee…`). **Zwischen 30.08. und 02.12.2026 wurde keine der 3.855 historischen Datenzeilen geändert.**
 - **Bewertung:** Belegt Revisionsfreiheit für ein Beobachtungsfenster von gut drei Monaten, nicht für frühere Zeiträume (z. B. eine Neuberechnung der Historie vor 2026).
 
 ### 2.3 Originalstände oder Rekonstruktion (Nr. 3)
@@ -90,6 +90,7 @@ Betreff: Morningstar US Dividend and Buyback Index (F00000ZE65) – methodology 
 > 5. Have published historical index levels or historical constituent lists been restated since launch, other than for error corrections?
 > 6. The index page shows a performance start date of 16 June 2006, the construction rules state 19 June 2006. Which date is correct?
 > 7. Are there construction rules dated 2017 or other versions between 2017 and April 2020 with methodology changes?
+> 8. Your announcement of 17 November 2022 describes the exclusion of stocks in the top 5% by dividend yield, whereas the Construction Rules of August 2025 specify the top 5% by Total Shareholder Yield. Which criterion was implemented in December 2022, and has it changed since?
 >
 > Thank you for your help.
 >
@@ -118,8 +119,8 @@ Betreff: DIX.csv – provenance of historical GEX values since 2011
 
 Festgelegt von Axel nach Empfehlung des Reviewers (ChatGPT, 02.12.2026):
 
-1. **Morningstar:** Anfrage nach Abschnitt 3 stellen, die sieben Fragen unverändert konkret und neutral. Eine ausweichende oder unvollständige Antwort gilt **nicht** als Nachweis.
-2. **GEX:** zuerst Provenienzanfrage an SqueezeMetrics (Abschnitt 4). Liefert sie keine belastbaren Antworten zu historischer Verfügbarkeit, Originalständen und Revisionen, gilt die vorab festgelegte Ersatzregel (§2.3 der Präregistrierung): Primärdefinition „Regime ohne GEX-Regel“ für alle Ebenen, GEX-Variante als gekennzeichnete Sensitivität. Keine Auswahl anhand von Ergebnissen.
+1. **Morningstar:** Anfrage nach Abschnitt 3 stellen, die acht Fragen (Frage 8 nach Review vom 02.12.2026 ergänzt) unverändert konkret und neutral. Eine ausweichende oder unvollständige Antwort gilt **nicht** als Nachweis.
+2. **GEX:** zuerst Provenienzanfrage an SqueezeMetrics (Abschnitt 4). Formaler Auslöser der vorab festgelegten Ersatzregel (§2.3 der Präregistrierung) ist allein, dass die rechtzeitige Verfügbarkeit von GEX_(t−1) für die verwendeten Regimebeobachtungen nicht belegt werden kann oder wesentliche rückwirkende Revisionen nicht auszuschließen sind. Die Frage Originalstand gegenüber Rekonstruktion dient der Klärung dieser beiden Punkte und ist kein eigener Auslöser. Tritt ein Auslöser ein, gilt die Ersatzregel: Primärdefinition „Regime ohne GEX-Regel“ für alle Ebenen, GEX-Variante als gekennzeichnete Sensitivität. Keine Auswahl anhand von Ergebnissen.
 3. **Dieses Dokument:** reiner Dokumentations-Commit auf dem Prüf-Branch `h21-faktorrotation-entwurf`; kein Merge nach `main`, kein Freeze.
 
 **Reihenfolge:** (1) Commit dieses Dokuments → (2) Versand beider Anfragen (durch Axel) → (3) Antworten dokumentieren und an den Anforderungen aus §2.3 und §4.2 der Präregistrierung bewerten → (4) erst danach die offenen Datenquellenpunkte der Freeze-Checkliste (§11) entscheiden.
