@@ -1,6 +1,6 @@
 # Präregistrierung H20 – Regimeabhängigkeit systematischer Optionsschreibe-Strategien (Cboe PutWrite / BuyWrite)
 
-**Status: ENTWURF · GEPARKT · Rev. H20.1** · 01.12.2026 · **nicht eingefroren · nicht freigegeben**
+**Status: ENTWURF · GEPARKT · Rev. H20.2** · 01.12.2026 · **nicht eingefroren · nicht freigegeben**
 Nummer **vorläufig**: H20 ist am 01.12.2026 auf keinem Branch belegt (geprüft: `main`, `h5-saisonalitaet-entwurf`, `h19-financial-dynamics-entwurf`, `ludwig-praereg-entwurf`, `pcr-daily-loader`, `review-evalprotokoll-v1.0`, `review-evalprotokoll-nachtrag-1`, `docs/literatur-readme-marketstate-review`). Vor dem Commit nach `main` erneut prüfen.
 
 **Forschungsentwurf. Keine Aussage über UIQ, keine Produktionsanforderung, keine UIQ-Integration, kein Public-Output.** Dieser Entwurf erzeugt keine Implementierungsfreigabe.
@@ -21,6 +21,7 @@ Architektur analog H18/H19. Vor dem Einfrieren darf dieses Dokument überarbeite
 
 **Revisionen:**
 - H20.0 (01.12.2026): Erstfassung.
+- H20.2 (01.12.2026, zweites Review ChatGPT vom 01.12.2026): (A) DSR-Zählung neu gefasst – Holm-Tests, Vergleichspaare und DSR-Kandidaten getrennt definiert; Untergrenze konsistent mit Abschnitt 9; naive Preis-Regime-Baseline abgegrenzt (Abschnitt 7); (B) Bootstrap-Test unter H0 vollständig und reproduzierbar spezifiziert (Abschnitt 3.2.1); (C) Begründung der Mindestgröße ΔS_R ≥ 0,20 und monetäres Äquivalent (Abschnitt 3.3). H20.1 bleibt über Commit `7c5c042` erhalten.
 - H20.1 (01.12.2026, Review ChatGPT vom 01.12.2026; ergänzt nach Axels Abnahmekriterien: Abgrenzung H18/H19 mit Belegstellen, ausdrückliches Verbot nachträglicher Auswahl, Abschnitt 6/7): (1) zweistufiges Prüfkonzept – Regimeabhängigkeit (Ebene 1) getrennt von geplanten Vergleichen innerhalb der Regime (Ebene 2) mit vorab festgelegtem risikoadjustiertem Erfolgskriterium, wirtschaftlicher Mindestgröße und eigener Mehrfachtestregel; Entscheidung „risikoadjustiert primär“ vor dem Freeze getroffen (Abschnitt 3); (2) GEX primär um einen Handelstag verzögert (Abschnitt 2); (3) n_trials-Stand vorher/nachher ausgewiesen, DSR-Zähler und Holm-Korrektur getrennt (Abschnitt 7); (4) Datenherkunft unverändert streng; (5) Definition „positives Ergebnis“ als einzige zulässige Grundlage für SUITE №79 (Abschnitt 8).
 
 ## 1. Fragestellung
@@ -78,18 +79,34 @@ Je Paar: d_t = r_X,t − r_Y,t, Modell d_t = Σ_R β_R · 1{R_(t−1) = R} + e_t
 
 mit SR = annualisierter Sharpe-Quotient der Überschussrendite über T-Bill auf den Tagen mit R_(t−1) = R. Für die Cash-Paare (Y = T-Bill, SR_Y ≡ 0) reduziert sich ΔS_R auf SR_X,R.
 
-- **Inferenz:** stationärer Block-Bootstrap (Politis/Romano) über die gesamte Tagesreihe der Tupel (r_X, r_Y, r_f, Regime), sodass Regimezuordnung und Abhängigkeit erhalten bleiben; mittlere Blocklänge 20 Handelstage (Vorschlag, beim Freeze festzulegen), 10.000 Replikationen, fester Seed.
-- **Test je Vergleich:** einseitig, H0: ΔS_R ≤ 0, Bootstrap-p-Wert.
+- **Inferenz:** stationärer Block-Bootstrap (Politis/Romano), nicht studentisiert, zentriert unter H0; vollständige Konstruktion in 3.2.1.
+- **Test je Vergleich:** einseitig, H0: ΔS_R ≤ 0, Bootstrap-p-Wert nach 3.2.1.
 - **Zahl der geplanten Vergleiche:** 4 Paare × Anzahl zulässiger Regime (höchstens 4) = höchstens 16; die genaue Zahl steht nach Abschnitt 6 vor dem Freeze fest.
 - **Mehrfachtestregel Ebene 2:** Holm über **alle** geplanten Vergleiche von Ebene 2, α = 0,05; eigene Familie, getrennt von Ebene 1.
 - Mittelwertdifferenzen (β_R mit HAC-Fehlern) werden je Vergleich mitberichtet, gehen aber nicht in die Erfolgsentscheidung ein.
+
+#### 3.2.1 Bootstrap-Test unter H0 (verbindliche Konstruktion)
+
+Ziel: Zwei unabhängige Implementierungen liefern bei gleichen Daten, gleichem Seed und gleicher Software-Bibliothek denselben p-Wert.
+
+1. **Datenbasis:** die Tagesreihe des Evaluationsfensters, t = 1 … T, als Tupel z_t = (r_PUT,t, r_BXM,t, r_SPXTR,t, r_f,t, R_(t−1)) ohne NEUTRAL-Tage. Alle vier Paare und alle Regime werden **aus denselben Resamples** berechnet (gemeinsame Indexziehung).
+2. **Statistik:** Für Paar (X, Y) und Regime R sei e_X,t = r_X,t − r_f,t (beim Kostenlauf r_X,t abzüglich Abschlag, Abschnitt 3.3 Nr. 3). SR_X,R = √252 · mean(e_X | R) / sd(e_X | R) mit Stichproben-Standardabweichung (Nenner n − 1); analog SR_Y,R, für Y = T-Bill gilt SR_Y,R ≡ 0. T̂ = ΔŜ_R = SR_X,R − SR_Y,R aus den Originaldaten.
+3. **Resampling:** stationärer Bootstrap mit zirkulärer Fortsetzung (Index T+1 ≙ 1). Startindex gleichverteilt auf {1 … T}; nach jedem gezogenen Tag mit Wahrscheinlichkeit p = 1/L ein neuer gleichverteilter Startindex, sonst der Folgetag; L = 20 Handelstage (mittlere Blocklänge). Jede Replikation hat Länge T.
+4. **Replikationen und Zufallszahlen:** B = 10.000; Generator `numpy.random.Generator(PCG64)` mit Seed 20261201; Reihenfolge der Ziehungen: Replikation 1 … B, innerhalb einer Replikation erst Startindex, dann je Schritt ein gleichverteilter Wert in [0, 1) für die Neustart-Entscheidung und bei Neustart ein Startindex. Die Bibliotheksversion wird im Freeze-Commit festgehalten.
+5. **Bootstrap-Statistik:** Für jede Replikation b wird T*_b wie in Schritt 2 auf den Tagen mit Regime R in der Replikation berechnet (das Regime reist mit dem Tupel).
+6. **Zentrierung unter H0 (Verschiebungsmethode):** Die Nullverteilung ist T*_b − T̂ (Bootstrap-Verteilung um den Stichprobenwert auf den Rand der Nullhypothese ΔS_R = 0 verschoben).
+7. **Einseitiger p-Wert:** p = (1 + #{b : T*_b − T̂ ≥ T̂}) / (1 + B_gültig).
+8. **Ungültige Replikationen:** Hat Regime R in einer Replikation weniger als 30 Tage oder ist eine Standardabweichung null, ist T*_b ungültig und wird ausgeschlossen; B_gültig = Zahl gültiger Replikationen. Liegt der Anteil ungültiger Replikationen für einen Vergleich über 1 %, wird dieser Vergleich nur deskriptiv berichtet und geht mit p = 1 in die Holm-Korrektur ein.
+9. **Nicht studentisiert:** bewusst ohne Studentisierung (keine innere Varianzschätzung je Replikation), weil das Verfahren damit ohne zusätzliche Wahlparameter (Kern, Bandbreite, innere Replikationen) vollständig festgelegt ist. Als **Sensitivität** (deskriptiv, ändert die Entscheidung nicht) wird der studentisierte Test von Ledoit/Wolf (2008) für Sharpe-Differenzen berichtet; für die Cash-Paare entfällt er.
+10. **Weitere Sensitivitäten (deskriptiv):** mittlere Blocklänge L = 10 und L = 40.
+11. **Reproduzierbarkeit:** Das Auswertungsskript schreibt T̂, B_gültig, p und die ersten zehn T*_b je Vergleich in die Ergebnisdatei; der Freeze-Commit enthält den SHA-256 des Skripts.
 
 ### 3.3 Wirtschaftlich relevanter Vorteil („positives Ergebnis“)
 
 Ein Vergleich (Paar, Regime) gilt nur dann als **positives Ergebnis**, wenn **alle** Bedingungen erfüllt sind:
 
 1. **Statistisch:** Der Holm-korrigierte Test aus 3.2 lehnt H0: ΔS_R ≤ 0 ab.
-2. **Wirtschaftliche Mindestgröße:** Punktschätzer ΔS_R ≥ 0,20 (annualisiert; Vorschlag, beim Freeze festzulegen, vor jeder Renditeeinsicht).
+2. **Wirtschaftliche Mindestgröße:** Punktschätzer ΔS_R ≥ 0,20 (annualisiert; Vorschlag, beim Freeze festzulegen, vor jeder Renditeeinsicht). **Begründung:** ΔS_R ist eine risikoadjustierte Effektgröße, kein Geldbetrag. Ihr monetäres Äquivalent ist ΔS_R · σ_X,R, also die zusätzliche Überschussrendite p. a., die X bei seiner eigenen Volatilität im Regime R gegenüber Y bei gleichem Risiko erzielt. Bei einer Volatilität von 10 bis 15 % p. a. (rechnerisches Beispiel, keine Annahme über die Indizes) entspricht ΔS_R = 0,20 rund 2 bis 3 Prozentpunkten p. a. und damit dem Zwei- bis Dreifachen des Kostenabschlags aus Nr. 3. Die Schwelle ist eine Konvention, nicht aus Daten abgeleitet. Das monetäre Äquivalent ΔS_R · σ_X,R wird je Vergleich mitberichtet; eine Absenkung der Schwelle nach Renditeeinsicht ist ausgeschlossen.
 3. **Kostenabschlag:** Die Bedingungen 1 und 2 halten auch, wenn von r_X ein pauschaler Abschlag von 1,0 Prozentpunkt p. a. (gleichmäßig je Handelstag) für Umsetzungskosten abgezogen wird (Vorschlag, beim Freeze festzulegen). PUT und BXM enthalten keine Transaktionskosten.
 4. **Kein offensichtlicher Tausch von Rendite gegen Extremrisiko:** Das 1-%-Quantil der Tagesrendite von X im Regime R ist nicht schlechter als das von Y (Punktschätzer). Für die Cash-Paare entfällt diese Bedingung; stattdessen wird das 1-%-Quantil berichtet.
 5. **Robustheit:** Das Vorzeichen von ΔS_R bleibt in der Sensitivität „Regime ohne GEX-Regel“ (Abschnitt 5) erhalten (nur Vorzeichen, keine erneute Signifikanzprüfung).
@@ -146,26 +163,43 @@ Vorab festgelegt, je Regime und für PUT, BXM, SPX-TR und T-Bill:
 
 **Zwei verschiedene Korrekturfragen, nicht austauschbar:**
 
-1. **Holm-Korrektur innerhalb von H20** kontrolliert die familienweise Fehlerrate der konfirmatorischen Tests: Ebene 1 (4 Tests) und Ebene 2 (höchstens 16 Vergleiche) als zwei getrennte Familien, je α = 0,05.
+1. **Holm-Korrektur innerhalb von H20** kontrolliert die familienweise Fehlerrate der konfirmatorischen Tests: Ebene 1 (4 Tests) und Ebene 2 (4 · m Vergleiche, m = Zahl zulässiger Regime, 2 ≤ m ≤ 4) als zwei getrennte Familien, je α = 0,05.
 2. **n_trials für den Deflated Sharpe Ratio (DSR)** erfasst den Selektionskontext über alle in `regime-test` geprüften Kandidaten hinweg. Er dient der Einordnung berichteter Sharpe-Quotienten, nicht der Testentscheidung in H20.
 
-**n_trials-Stand:**
+**Was gezählt wird (drei verschiedene Größen):**
 
-| Stand | Wert | Beleg |
+| Größe | Definition | Anzahl in H20 |
 |---|---|---|
-| vor H20 | 42 | `docs/preregistration/H4_makro_achse.md`, Z. 82 (5 + 16 + 16 + 5 = 42, konservative Obergrenze) |
-| H20 Ebene 1 | + 4 | Abschnitt 3.1 |
-| H20 Ebene 2 | + höchstens 16 (genaue Zahl nach Abschnitt 6) | Abschnitt 3.2 |
-| **nach H20** | **mindestens 46, höchstens 62** | |
+| Hypothesentests Ebene 1 | Wald-Tests auf Regimeabhängigkeit je Paar | 4 (Holm-Familie 1) |
+| Geplante Vergleiche Ebene 2 | (Paar, zulässiges Regime) mit Test auf ΔS_R | 4 · m bei m zulässigen Regimen (Holm-Familie 2) |
+| **DSR-Kandidaten** | Kombinationen, deren Sharpe-Quotient als Ergebnis ausgewählt und berichtet werden kann | **4 · m** (eine je geplantem Vergleich; konservativ, da sich die Vergleiche Instrumente und Tage teilen) |
 
-**Abgrenzung H18/H19:** Beide sind geparkte Entwürfe und im Stand 42 nicht enthalten.
+- Ebene-1-Tests erzeugen keinen Sharpe-Quotienten, der ausgewählt werden könnte, und zählen deshalb **nicht** als DSR-Kandidaten.
+- Sensitivitäten (Abschnitt 5) zählen nicht als Kandidaten, weil sie die Entscheidung nicht ändern dürfen.
+- Ist m < 2 (Abschnitt 9: nur deskriptiv), werden keine Kandidaten ausgewählt; der Zähler bleibt unverändert.
+
+**n_trials-Stand (DSR):**
+
+| Fall | Ebene-2-Kandidaten | Stand nach H20 | mit H18 und H19 (je 1, falls vorher eingefroren) |
+|---|---|---|---|
+| vor H20 | – | 42 (`docs/preregistration/H4_makro_achse.md`, Z. 82: 5 + 16 + 16 + 5 = 42, konservative Obergrenze) | 44 |
+| m < 2, nur deskriptiv | 0 | 42 | 44 |
+| m = 2 (Untergrenze konfirmatorisch) | 8 | **50** | 52 |
+| m = 3 | 12 | 54 | 56 |
+| m = 4 (Obergrenze) | 16 | **58** | 60 |
+
+Damit ist die Untergrenze konsistent mit Abschnitt 9: Eine konfirmatorische Auswertung setzt m ≥ 2 voraus und erzeugt mindestens 8 Kandidaten. Die Holm-Korrektur (Familien 1 und 2) und der DSR-Zähler sind getrennte Größen und werden nicht miteinander verrechnet.
+
+**Abgrenzung H18/H19 und naive Preis-Regime-Baseline:** Alle sind im Stand 42 nicht enthalten und zählen erst ab ihrem eigenen Freeze.
 
 | Entwurf | eigene Angabe | zählt ab |
 |---|---|---|
 | H18 Vol-Skalierung | 1 Kandidat (`H18_vol_skalierung_ENTWURF.md`, Abschnitt 8, Z. 76) | ihrem Freeze |
 | H19 Kursregime-Benchmark | 1 Kandidat (`H19_financial_dynamics_benchmark_ENTWURF.md`, Abschnitt 8, Branch `h19-financial-dynamics-entwurf`) | ihrem Freeze |
+| Naive Preis-Regime-Baseline (vorgemerkt 18.10.2026, in H19 Abschnitt 8 als verwandter Kandidat genannt) | ohne Nummer, ohne Präregistrierung, nicht im Repo | erst, wenn sie präregistriert und eingefroren ist; dann mit der dort festgelegten Kandidatenzahl |
 
-Werden H18 und H19 vor H20 eingefroren, beträgt der Stand nach H20 mindestens 48 und höchstens 64. Maßgeblich ist der zum Freeze-Zeitpunkt von H20 tatsächlich eingefrorene Bestand; er wird im Freeze-Commit mit Belegstellen dokumentiert. Hinweis: Der H19-Entwurf nennt als Quelle für den Stand 42 `docs/literatur/README.md`; richtig ist `H4_makro_achse.md`, Z. 82 (Korrektur beim Review von H19).
+Maßgeblich ist der zum Freeze-Zeitpunkt von H20 tatsächlich eingefrorene Bestand; er wird im Freeze-Commit mit Belegstellen dokumentiert. Hinweis: Der H19-Entwurf nennt als Quelle für den Stand 42 `docs/literatur/README.md`; richtig ist `H4_makro_achse.md`, Z. 82 (Korrektur beim Review von H19).
+
 - Varianten (andere Indizes wie PUTY/BXMD, andere Fenster, andere Regimeschwellen, Monats- statt Tagesrenditen, andere Schwellen in 3.3) sind **keine** freien Alternativen, sondern nur als neue, separat nummerierte Hypothesen zulässig.
 
 ## 8. Was aus einem Ergebnis folgen darf
@@ -197,7 +231,7 @@ Werden H18 und H19 vor H20 eingefroren, beträgt der Stand nach H20 mindestens 4
 - [ ] GEX-Veröffentlichungszeitpunkt geprüft; Primärdefinition GEX_(t−1) bestätigt oder belegt geändert
 - [ ] Evaluationsfenster festgelegt
 - [ ] Regimehäufigkeiten berechnet (Abschnitt 6), zulässige Regime und Zahl der Ebene-2-Vergleiche festgelegt
-- [ ] Newey-West-Lag, Bootstrap-Blocklänge, Replikationen und Seed festgelegt
+- [ ] Newey-West-Lag festgelegt; Bootstrap nach 3.2.1 (L, B, Seed, Bibliotheksversion) bestätigt; Skript-SHA-256 im Freeze-Commit
 - [ ] Schwellen in 3.3 (Mindestgröße ΔS_R, Kostenabschlag) festgelegt
 - [ ] n_trials-Stand inkl. H18/H19 aktualisiert
 - [ ] Externes Review (ChatGPT)
@@ -215,4 +249,5 @@ Werden H18 und H19 vor H20 eingefroren, beträgt der Stand nach H20 mindestens 4
 - Politis, D. N. & Romano, J. P. (1994). The Stationary Bootstrap.
 - Holm, S. (1979). A Simple Sequentially Rejective Multiple Test Procedure.
 - Bailey, D. H. & López de Prado, M. (2014). The Deflated Sharpe Ratio.
+- Ledoit, O. & Wolf, M. (2008). Robust performance hypothesis testing with the Sharpe ratio.
 - Methodikdokumente von Cboe zu PUT und BXM (Indexberechnung, Roll, Dividenden, Verzinsung).
