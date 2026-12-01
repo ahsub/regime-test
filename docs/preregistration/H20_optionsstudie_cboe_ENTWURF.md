@@ -1,6 +1,6 @@
 # Präregistrierung H20 – Regimeabhängigkeit systematischer Optionsschreibe-Strategien (Cboe PutWrite / BuyWrite)
 
-**Status: ENTWURF · GEPARKT · Rev. H20.3** · 01.12.2026 · **nicht eingefroren · nicht freigegeben**
+**Status: ENTWURF · GEPARKT · Rev. H20.4** · 01.12.2026 · **nicht eingefroren · nicht freigegeben**
 Nummer **vorläufig**: H20 ist am 01.12.2026 auf keinem Branch belegt (geprüft: `main`, `h5-saisonalitaet-entwurf`, `h19-financial-dynamics-entwurf`, `ludwig-praereg-entwurf`, `pcr-daily-loader`, `review-evalprotokoll-v1.0`, `review-evalprotokoll-nachtrag-1`, `docs/literatur-readme-marketstate-review`). Vor dem Commit nach `main` erneut prüfen.
 
 **Forschungsentwurf. Keine Aussage über UIQ, keine Produktionsanforderung, keine UIQ-Integration, kein Public-Output.** Dieser Entwurf erzeugt keine Implementierungsfreigabe.
@@ -21,6 +21,7 @@ Architektur analog H18/H19. Vor dem Einfrieren darf dieses Dokument überarbeite
 
 **Revisionen:**
 - H20.0 (01.12.2026): Erstfassung.
+- H20.4 (01.12.2026, viertes Review ChatGPT vom 01.12.2026): (1) Regime-Datenbeginn und erster auswertbarer Renditetag getrennt (Abschnitt 4); (2) Handelskalender, „Vortag“ und fehlende Eingaben definiert – fehlendes GEX des Vortags ergibt NEUTRAL statt stiller Klassifikation ohne GEX-Regel (Abschnitt 2); (3) Rolle der NEUTRAL-Tage in §2 mit §§3.1/3.2.1 in Einklang gebracht; (4) Ebene-1-Tests ausdrücklich nur bei m ≥ 2 (§§3.1, 7); (5) DSR-Zählkonvention präzisiert (Abschnitt 7). H20.3 bleibt über Commit `10406f8` erhalten.
 - H20.3 (01.12.2026, drittes Review ChatGPT vom 01.12.2026): (1) NEUTRAL-Tage und nicht zulässige Regime bleiben in der chronologischen Tagesreihe – im Bootstrap (3.2.1) und in der HAC-Regression von Ebene 1 (3.1) –, sie gehen nur nicht in die Teststatistiken ein; (2) H19 nicht im DSR-Zähler, solange keine Sharpe-Auswahlkomponente präregistriert ist; Hypothesenfamilie und DSR-Zähler getrennt aufgeführt (Abschnitt 7); (3) Bedeutung von ΔS_R · σ_X,R präzisiert (3.3). H20.2 bleibt über Commit `b1acc30` erhalten.
 - H20.2 (01.12.2026, zweites Review ChatGPT vom 01.12.2026): (A) DSR-Zählung neu gefasst – Holm-Tests, Vergleichspaare und DSR-Kandidaten getrennt definiert; Untergrenze konsistent mit Abschnitt 9; naive Preis-Regime-Baseline abgegrenzt (Abschnitt 7); (B) Bootstrap-Test unter H0 vollständig und reproduzierbar spezifiziert (Abschnitt 3.2.1); (C) Begründung der Mindestgröße ΔS_R ≥ 0,20 und monetäres Äquivalent (Abschnitt 3.3). H20.1 bleibt über Commit `7c5c042` erhalten.
 - H20.1 (01.12.2026, Review ChatGPT vom 01.12.2026; ergänzt nach Axels Abnahmekriterien: Abgrenzung H18/H19 mit Belegstellen, ausdrückliches Verbot nachträglicher Auswahl, Abschnitt 6/7): (1) zweistufiges Prüfkonzept – Regimeabhängigkeit (Ebene 1) getrennt von geplanten Vergleichen innerhalb der Regime (Ebene 2) mit vorab festgelegtem risikoadjustiertem Erfolgskriterium, wirtschaftlicher Mindestgröße und eigener Mehrfachtestregel; Entscheidung „risikoadjustiert primär“ vor dem Freeze getroffen (Abschnitt 3); (2) GEX primär um einen Handelstag verzögert (Abschnitt 2); (3) n_trials-Stand vorher/nachher ausgewiesen, DSR-Zähler und Holm-Korrektur getrennt (Abschnitt 7); (4) Datenherkunft unverändert streng; (5) Definition „positives Ergebnis“ als einzige zulässige Grundlage für SUITE №79 (Abschnitt 8).
@@ -47,8 +48,10 @@ Gemessen an öffentlichen Referenzindizes von Cboe:
 - Funktion `classify_regime_v2(vix, vix3m, gex)` wie in `compare_approaches_final_v2.py` (Stand `main` `2e060b0`): Verhältnis q = VIX3M/VIX; q < 0,98 → STRESS_UNSTABLE; 0,98 ≤ q < 1,05 → POST_PANIC_REVERSION; sonst BULL_FRAGILE bei VIX > 25, andernfalls BULL_QUIET; ist GEX < 0, wird BULL_* zu STRESS_UNSTABLE. Fehlt VIX oder VIX3M → NEUTRAL.
 - **Primärdefinition (Temporal Integrity):** Regime von Tag t = `classify_regime_v2(VIX_t, VIX3M_t, GEX_(t−1))`, d. h. VIX- und VIX3M-Schlusskurs von Tag t (Cboe) und **GEX des vorangehenden Handelstags**. Begründung: Wann SqueezeMetrics den GEX-Wert für Tag t veröffentlicht, ist nicht belegt; solange nicht nachgewiesen ist, dass er vor Beginn des Handelstags t+1 verfügbar war, gilt die verzögerte Variante.
 - **Timing:** Das Regime von Tag t gilt für die Renditen von Tag t+1.
+- **Handelskalender und „Vortag“:** Handelstage sind die NYSE-Handelstage, an denen PUT, BXM und SPX-TR Werte haben. „Vortag“ (t−1, t+1) bezieht sich ausschließlich auf diesen Kalender, nicht auf die Zeilen einzelner Quelldateien. Zeilen in `VIX_History.csv` an Nicht-Handelstagen (im Fenster 32 Tage, z. B. 30.05.2022) werden verworfen.
+- **Fehlende Eingaben:** Fehlt für einen Handelstag t VIX_t, VIX3M_t **oder** GEX_(t−1), ist das Regime von Tag t **NEUTRAL**. `classify_regime_v2()` selbst würde bei fehlendem GEX nur die GEX-Regel weglassen; diese stille Klassifikation ohne GEX-Regel ist in H20 ausgeschlossen. Es wird nichts aufgefüllt (kein ffill/bfill) und kein Tag verschoben. Die Anzahl solcher Tage wird berichtet.
 - Eine Umstellung auf GEX_t als Primärdefinition ist nur **vor dem Freeze** und nur mit belegtem Veröffentlichungszeitpunkt zulässig; GEX_t bleibt sonst Sensitivität (Abschnitt 5).
-- NEUTRAL-Tage gehen in keine Teststatistik ein; ihre Anzahl wird berichtet. **Sie bleiben aber in der chronologischen Tagesreihe** (Ebene 1: eigener Dummy, Bootstrap: Teil der Resampling-Basis), damit zeitlich nicht benachbarte Tage nicht zu Nachbarn werden.
+- **Rolle der NEUTRAL-Tage (und der Tage nicht zulässiger Regime):** Sie sind **keine Zielregime-Beobachtungen**, und ihre Koeffizienten sind **nicht Teil der Wald-Restriktion**. Sie bleiben aber **Bestandteil der Schätz- und Resampling-Basis**: In Ebene 1 gehen sie mit eigenem Dummy in die Regression ein und beeinflussen damit die HAC-Kovarianz und den Wald-Test; im Bootstrap sind sie Teil der Resampling-Reihe und prägen die zeitliche Struktur der Resamples, gehen aber nicht in die Sharpe-Berechnung des untersuchten Regimes ein. Ihre Anzahl wird berichtet.
 - **Herkunft der Schwellen:** 0,98 / 1,05 / 25 stammen nicht aus dem Optimierungsraster `optimize_classify_regime.py` (Bestwert dort 0,94 / 1,02 / 25). Ob sie in UIQ ursprünglich an Daten kalibriert wurden, die sich mit dem Evaluationsfenster überschneiden, ist ungeklärt (Übergabe 30.11.2026). Die Auswertung ist deshalb eine **Evaluation**, keine unabhängige Out-of-Sample-Validierung.
 - **Unabhängigkeit von Runde 2:** H20 verwendet keine Track-Record-Daten, keine Signale und keine Inhalte aus `uiq-archive`. Das Evaluationsfenster endet vor dem Stichprobenbeginn von Runde 2 (Abschnitt 4).
 
@@ -69,7 +72,8 @@ Zulässige Regime nach Abschnitt 6 (mindestens 250 Handelstage); R_(t−1) = Reg
 
 Je Paar: d_t = r_X,t − r_Y,t über **alle** Handelstage des Evaluationsfensters in chronologischer Reihenfolge, Modell d_t = Σ_R β_R · 1{R_(t−1) = R} + e_t mit je einem Dummy für **jedes** vorkommende Regime einschließlich NEUTRAL und nicht zulässiger Regime (Abschnitt 6), ohne Konstante; Newey-West-Standardfehler (Lag 10, endgültig beim Freeze). **Test:** Wald-Test H0: alle β_R der **zulässigen** Regime gleich; die Koeffizienten von NEUTRAL und nicht zulässigen Regimen sind Störparameter und nicht Teil der Restriktion. So bleibt die Zeitreihe für den HAC-Schätzer lückenlos.
 
-- 4 Tests (je Paar einer), Holm-Korrektur innerhalb von Ebene 1, α = 0,05.
+- **Nur bei m ≥ 2 zulässigen Regimen** (Abschnitt 6): 4 Tests (je Paar einer, Wald-Statistik mit m − 1 Freiheitsgraden), Holm-Korrektur innerhalb von Ebene 1, α = 0,05.
+- **Bei m < 2** gibt es keine Gleichheitsrestriktion zwischen zulässigen Regimen: keine Ebene-1-Tests, keine Ebene-2-Tests, nur deskriptive Ergebnisse (Abschnitt 9).
 - **Aussage:** Ablehnung bedeutet nur „die Renditedifferenz unterscheidet sich zwischen den Regimen“. Sie sagt **nichts** darüber, ob X in irgendeinem Regime besser ist als Y.
 
 ### 3.2 Ebene 2 – Geplante Vergleiche innerhalb der Regime (risikoadjustiert, primär für die Erfolgsentscheidung)
@@ -122,7 +126,14 @@ Ein Vergleich (Paar, Regime) gilt nur dann als **positives Ergebnis**, wenn **al
 
 ## 4. Daten, Zeitfenster und Grenzen der Evidenz
 
-**Evaluationsfenster (Vorschlag, beim Freeze festzulegen):** 03.05.2011 (erster Handelstag mit GEX des Vortags; erster GEX-Wert in `data/DIX.csv` am 02.05.2011) bis **06.11.2026** (letzter Handelstag vor dem Stichprobenbeginn von Runde 2 am 09.11.2026). Das Fenster wird vor jeder Sichtung von Renditen nach Regimen festgelegt und nicht verschoben.
+**Evaluationsfenster (Vorschlag, beim Freeze festzulegen)** – Regimetage und Renditetage werden getrennt geführt:
+
+| Grenze | Regimetag (t) | Renditetag (t+1) | Begründung |
+|---|---|---|---|
+| Beginn | **03.05.2011** | **04.05.2011** | Erster GEX-Wert in `data/DIX.csv` am 02.05.2011. Das Regime vom 03.05.2011 verwendet GEX vom 02.05.2011 und klassifiziert die Rendite vom 04.05.2011. Für die Rendite vom 03.05.2011 wäre das Regime vom 02.05.2011 nötig, dafür fehlt GEX vom 29.04.2011. |
+| Ende | **05.11.2026** | **06.11.2026** | 06.11.2026 ist der letzte Handelstag vor dem Stichprobenbeginn von Runde 2 am 09.11.2026. |
+
+Erster Datensatz der HAC-Regression und der Bootstrap-Reihe ist der Renditetag 04.05.2011 mit dem Regime-Label vom 03.05.2011; kein Datensatz ohne Regime-Label. Das Fenster wird vor jeder Sichtung von Renditen nach Regimen festgelegt und nicht verschoben. Die derzeitigen Repo-Dateien enden am 28.08.2026; ein neuer Snapshot ist ohnehin Freeze-Voraussetzung.
 
 **Datenquellen (Freeze-Voraussetzung, unverändert streng):**
 
@@ -164,18 +175,19 @@ Vorab festgelegt, je Regime und für PUT, BXM, SPX-TR und T-Bill:
 
 **Zwei verschiedene Korrekturfragen, nicht austauschbar:**
 
-1. **Holm-Korrektur innerhalb von H20** kontrolliert die familienweise Fehlerrate der konfirmatorischen Tests: Ebene 1 (4 Tests) und Ebene 2 (4 · m Vergleiche, m = Zahl zulässiger Regime, 2 ≤ m ≤ 4) als zwei getrennte Familien, je α = 0,05.
+1. **Holm-Korrektur innerhalb von H20** kontrolliert die familienweise Fehlerrate der konfirmatorischen Tests: Ebene 1 (4 Tests) und Ebene 2 (4 · m Vergleiche, m = Zahl zulässiger Regime) als zwei getrennte Familien, je α = 0,05 – **beide nur bei m ≥ 2**; bei m < 2 entfallen alle konfirmatorischen Tests.
 2. **n_trials für den Deflated Sharpe Ratio (DSR)** erfasst den Selektionskontext über alle in `regime-test` geprüften Kandidaten hinweg. Er dient der Einordnung berichteter Sharpe-Quotienten, nicht der Testentscheidung in H20.
 
 **Was gezählt wird (drei verschiedene Größen):**
 
 | Größe | Definition | Anzahl in H20 |
 |---|---|---|
-| Hypothesentests Ebene 1 | Wald-Tests auf Regimeabhängigkeit je Paar | 4 (Holm-Familie 1) |
+| Hypothesentests Ebene 1 | Wald-Tests auf Regimeabhängigkeit je Paar | 4 bei m ≥ 2, sonst 0 (Holm-Familie 1) |
 | Geplante Vergleiche Ebene 2 | (Paar, zulässiges Regime) mit Test auf ΔS_R | 4 · m bei m zulässigen Regimen (Holm-Familie 2) |
 | **DSR-Kandidaten** | Kombinationen, deren Sharpe-Quotient als Ergebnis ausgewählt und berichtet werden kann | **4 · m** (eine je geplantem Vergleich; konservativ, da sich die Vergleiche Instrumente und Tage teilen) |
 
 - Ebene-1-Tests erzeugen keinen Sharpe-Quotienten, der ausgewählt werden könnte, und zählen deshalb **nicht** als DSR-Kandidaten.
+- **Zählkonvention (vor dem Freeze ausdrücklich zu bestätigen):** 4 · m zählt **geplante Paar-Regime-Vergleiche**, nicht die Zahl unterschiedlicher zugrunde liegender Sharpe-Schätzer. PUT, BXM und SPX-TR kommen in mehreren Paaren vor; je Regime gibt es nur drei verschiedene Sharpe-Schätzer der Instrumente (PUT, BXM, SPX-TR). Die Konvention ist damit bewusst konservativ. Der DSR-Zähler ersetzt keine der beiden Holm-Familien.
 - Sensitivitäten (Abschnitt 5) zählen nicht als Kandidaten, weil sie die Entscheidung nicht ändern dürfen.
 - Ist m < 2 (Abschnitt 9: nur deskriptiv), werden keine Kandidaten ausgewählt; der Zähler bleibt unverändert.
 
@@ -230,7 +242,8 @@ Maßgeblich ist der zum Freeze-Zeitpunkt von H20 tatsächlich eingefrorene Besta
 - [ ] Datenquellen nach Abschnitt 4 belegt; Snapshots + SHA-256 + `PROVENIENZ.md`
 - [ ] Indexmethodik PUT/BXM belegt; SPX-TR-Vergleichsreihe festgelegt
 - [ ] GEX-Veröffentlichungszeitpunkt geprüft; Primärdefinition GEX_(t−1) bestätigt oder belegt geändert
-- [ ] Evaluationsfenster festgelegt
+- [ ] Evaluationsfenster festgelegt (Regimetage 03.05.2011–05.11.2026, Renditetage 04.05.2011–06.11.2026); Handelskalender und NEUTRAL-Regel bei fehlenden Eingaben bestätigt
+- [ ] DSR-Zählkonvention (Paar-Regime-Vergleiche, konservativ) bestätigt
 - [ ] Regimehäufigkeiten berechnet (Abschnitt 6), zulässige Regime und Zahl der Ebene-2-Vergleiche festgelegt
 - [ ] Newey-West-Lag festgelegt; Bootstrap nach 3.2.1 (L, B, Seed, Bibliotheksversion) bestätigt; Skript-SHA-256 im Freeze-Commit
 - [ ] Schwellen in 3.3 (Mindestgröße ΔS_R, Kostenabschlag) festgelegt
