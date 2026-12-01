@@ -1,6 +1,6 @@
 # Präregistrierung H21 – Regimegesteuerte Gewichtung zwischen Total-Shareholder-Yield und Momentum (mit sekundären Erweiterungen Small Caps und Schwellenländer)
 
-**Status: ENTWURF · GEPARKT · Rev. H21.2** · 01.12.2026 · **nicht eingefroren · nicht freigegeben · nicht committet**
+**Status: ENTWURF · GEPARKT · Rev. H21.3** · 01.12.2026 · **nicht eingefroren · nicht freigegeben · nicht committet**
 Nummer **vorläufig**: H21 ist am 01.12.2026 auf keinem Branch belegt (geprüft: `main` `2e060b0`, `h5-saisonalitaet-entwurf`, `h19-financial-dynamics-entwurf`, `h20-optionsstudie-cboe-entwurf`, `ludwig-praereg-entwurf`, `pcr-daily-loader`, `review-evalprotokoll-v1.0`, `review-evalprotokoll-nachtrag-1`, `docs/literatur-readme-marketstate-review`). Vor jedem Commit erneut prüfen.
 
 **Forschungsentwurf. Keine Aussage über UIQ, keine Produktionsanforderung, keine UIQ-Integration, kein Public-Output, keine Anlageempfehlung.** Dieser Entwurf erzeugt keine Implementierungsfreigabe.
@@ -21,7 +21,8 @@ Architektur analog H18/H20. Vor dem Einfrieren darf dieses Dokument überarbeite
 **Revisionen:**
 - H21.0 (01.12.2026): Erstfassung (lokal, nicht committet).
 - H21.1 (01.12.2026, erstes Review ChatGPT vom 01.12.2026): H21a einziger Primärtest; vollständige Gewichtstabellen; Kontrolle B zeitgewichtet; Nachweispflichten Morningstar; Stichtag/Umsetzung ohne Look-ahead; Blocklänge 21; Begründung ΔS; Sperrregel und Offenlegung des Informationsstands. H21.1 bleibt unverändert lokal als Review-Ausgangsbasis erhalten (SHA-256 `4a80fcf3d7a870aaa3e46af5428cc67a872de8fac4f53af8a38fb4fbfffcc331`).
-- H21.2 (01.12.2026, zweites Review ChatGPT vom 01.12.2026, Befunde K1–K9 und Kleinpunkte): (K1) Kontrolle B als **zielgewicht-gematcht** bezeichnet; realisierte Durchschnittsgewichte beider Portfolios und deren Differenz werden berichtet; Sensitivität B′ mit realisiert gematchtem Exposure, ausdrücklich nie Primärkontrolle (§3.4). (K2) Primärinferenz = Bootstrap der realisierten täglichen Nettorenditen beider Portfolios (Variante A) mit vollständiger Spezifikation einschließlich p-Wert; Bootstrap der Faktorreihen mit Neukonstruktion (Variante B) nur als explorative Robustheitsanalyse (§5.2). (K3) Zeitliche Zuordnung der EM-Renditen festgelegt; H21c bis zum Zeitstempel-Nachweis nicht einfrierbar (§4.3). (K4) Bezeichnung „konfirmatorisch“ durch „primärer, präregistrierter Evaluationstest“ ersetzt (§§1, 5). (K5) Aufstellung der explorativ betrachteten Alternativen für die DSR-Einordnung (§7). (K6) fünfte Nachweispflicht: Indexkontinuität und Verkettung (§4.2). (K7) Verfügbarkeits-, Revisions- und Provenienzprüfung für GEX mit vorab festgelegter Ersatzregel (§2.3). (K8) ΔS als Mindestfilter auf Indexebene, kein Nachsteuer-Nachweis (§5.3). (K9) Umschlag mathematisch definiert; Kostenannahmen als Modellannahmen gekennzeichnet (§5.3). Kleinpunkte: Literaturpflicht für die Defensiv-Vorannahme ohne Gleichsetzung Ausschüttung = Defensive (§3.1); Universumsunterschiede (§4.2); einheitliche Tagesabgrenzung der Renditebasis (§4.2); Newey-West und Sharpe vollständig spezifiziert (§§5.1, 5.2); Drawdown/Quantil als Schutzkriterien ohne Inferenz gekennzeichnet (§5.3); Sensitivitäten in vorab festgelegt und explorativ getrennt (§6); alle aus H20 übernommenen Verfahren (Kalender, Regime, T-Bill, Newey-West, Bootstrap) jetzt im Wortlaut in H21 enthalten, kein Verweis auf das bewegliche H20-Dokument mehr (§§2, 5).
+- H21.2 (01.12.2026, zweites Review ChatGPT vom 01.12.2026, Befunde K1–K9 und Kleinpunkte): (K1) Kontrolle B als **zielgewicht-gematcht** bezeichnet; realisierte Durchschnittsgewichte beider Portfolios und deren Differenz werden berichtet; Sensitivität B′ mit realisiert gematchtem Exposure, ausdrücklich nie Primärkontrolle (§3.4). (K2) Primärinferenz = Bootstrap der realisierten täglichen Nettorenditen beider Portfolios (Variante A) mit vollständiger Spezifikation einschließlich p-Wert; Bootstrap der Faktorreihen mit Neukonstruktion (Variante B) nur als explorative Robustheitsanalyse (§5.2). (K3) Zeitliche Zuordnung der EM-Renditen festgelegt; H21c bis zum Zeitstempel-Nachweis nicht einfrierbar (§4.3). (K4) Bezeichnung „konfirmatorisch“ durch „primärer, präregistrierter Evaluationstest“ ersetzt (§§1, 5). (K5) Aufstellung der explorativ betrachteten Alternativen für die DSR-Einordnung (§7). (K6) fünfte Nachweispflicht: Indexkontinuität und Verkettung (§4.2). (K7) Verfügbarkeits-, Revisions- und Provenienzprüfung für GEX mit vorab festgelegter Ersatzregel (§2.3). (K8) ΔS als Mindestfilter auf Indexebene, kein Nachsteuer-Nachweis (§5.3). (K9) Umschlag mathematisch definiert; Kostenannahmen als Modellannahmen gekennzeichnet (§5.3). Kleinpunkte: Literaturpflicht für die Defensiv-Vorannahme ohne Gleichsetzung Ausschüttung = Defensive (§3.1); Universumsunterschiede (§4.2); einheitliche Tagesabgrenzung der Renditebasis (§4.2); Newey-West und Sharpe vollständig spezifiziert (§§5.1, 5.2); Drawdown/Quantil als Schutzkriterien ohne Inferenz gekennzeichnet (§5.3); Sensitivitäten in vorab festgelegt und explorativ getrennt (§6); alle aus H20 übernommenen Verfahren (Kalender, Regime, T-Bill, Newey-West, Bootstrap) jetzt im Wortlaut in H21 enthalten, kein Verweis auf das bewegliche H20-Dokument mehr (§§2, 5). H21.2 bleibt unverändert lokal als Review-Fassung archiviert (Dateiname `H21_faktorrotation_regime_H21.2.md`, SHA-256 `4ac6d8b773963fd42792aa28a813091de4da1b144b881d4050bfdda6b9b144c2`).
+- H21.3 (01.12.2026, drittes Review ChatGPT vom 01.12.2026 zu H21.2, Befunde K1–K7; Gewichtungstabellen, Hypothesenstruktur und primäres Bootstrap-Verfahren unverändert): **Datenintegrität** – (K2) GEX-Nachweispflicht und Ersatzregel gelten für **alle** in H21 verwendeten Regimebeobachtungen, nicht nur für die Stichtage (§2.3); (K3) eigene Kalender- und Missing-Data-Regel mit drei getrennten Fallklassen (Kalenderlücke, Datenfehler, historische/methodische Lücke) und Ausführbarkeitsregel für Umschichtungen, wenn ein Baustein am vorgesehenen Tag keinen Schlusswert hat (§4.5, §3.3 Nr. 3); (K6) Newey-West-Schätzung bei fehlenden Differenzen technisch exakt festgelegt, einschließlich Definition der Score-Reihe und Zeitachse in NYSE-Handelstagen (§5.1). **Statistische Aussagekraft** – (K1) formale DSR-Kandidaten und vorgelagerte explorative Suche getrennt; DSR-Sensitivität mit drei festgelegten effektiven Versuchszahlen; DSR ausdrücklich als unvollständige Selektionskorrektur gekennzeichnet (§7); (K5) Aussage der Primärinferenz auf die historisch realisierte Gewichtungsfolge begrenzt, Stationaritätsannahme als Einschränkung, keine Reproduzierbarkeitsaussage allein aus dem Bootstrap (§5.2, §5.3). **Reproduzierbarkeit** – (K4) B′ mit deterministischem, beschränktem Verfahren: H21a Bisektion mit Monotonienachweis, H21b/c Gittersuche auf dem Simplex mit Verfeinerung und Tie-Break; Nichtexistenz und Toleranzverfehlung getrennt dokumentiert (§3.4); (K7) tägliche NAV-Rekursion mit fester Rechenreihenfolge, Kosten multiplikativ (§5.3 Nr. 3). Klarstellung im Zuge von K7: die laufende Kostenannahme gilt für alle Bausteine einschließlich SC und EM, identisch in Regelportfolio und Kontrollen. Zur EM-Zeitachse bestätigt das Review: kein Look-ahead nach dem Wortlaut von §§3.3/4.3, sofern EM zum EM-Schluss umgeschichtet wird; diese Implementierungsbedingung ist jetzt ausdrücklich als verbindlich formuliert (§4.3).
 
 ## 1. Fragestellung
 
@@ -65,13 +66,15 @@ Die folgenden Regeln sind aus H20 Rev. H20.7 (Branch `h20-optionsstudie-cboe-ent
 
 ### 2.3 GEX – Verfügbarkeit, Revisionen und Provenienz (Freeze-Voraussetzung)
 
-Die Bezeichnung GEX_(t−1) belegt noch nicht, dass der Wert zum Entscheidungszeitpunkt verfügbar war. Vor dem Freeze wird dokumentiert:
+Die Bezeichnung GEX_(t−1) belegt noch nicht, dass der Wert zum Entscheidungszeitpunkt verfügbar war.
+
+**Geltungsbereich:** Die Prüfung umfasst **sämtliche Regimebeobachtungen, die in H21 tatsächlich verwendet werden**: die Stichtags-Regime R(s_m) der Portfolios (§3.3), die täglichen Labels R_(t−1) bzw. R_(t−2) der Ebene 1 (§5.1), die Regimehäufigkeiten für die Zulässigkeit (§5.1) und für w̄ (§3.4) sowie alle deskriptiven Auswertungen je Regime (§6). Maßgeblicher Zeitpunkt ist jeweils der Zeitpunkt, zu dem das Regime in der Auswertung als bekannt behandelt wird (für Tag t: nach dem US-Schluss von t). Vor dem Freeze wird dokumentiert:
 
 1. wann SqueezeMetrics den GEX-Wert eines Tages veröffentlicht (Uhrzeit, Zeitzone, Beleg);
 2. ob historische GEX-Werte nachträglich verändert werden (Methodik- oder Datenrevisionen) – Vergleich mindestens zweier zeitlich getrennter Abzüge, soweit vorhanden;
 3. ob die verwendete Historie Originalstände oder rückwirkend rekonstruierte Werte enthält.
 
-**Ersatzregel (vorab festgelegt):** Lässt sich die rechtzeitige Verfügbarkeit von GEX_(t−1) zu den Stichtagen (§3.3) nicht belegen oder sind wesentliche rückwirkende Revisionen nicht auszuschließen, gilt als Primärdefinition **„Regime ohne GEX-Regel“** (nur VIX/VIX3M und VIX; fehlender VIX oder VIX3M → NEUTRAL). Die GEX-Variante wird dann Sensitivität. Die Entscheidung fällt vor dem Freeze allein aufgrund dieser Prüfung, ohne Renditeeinsicht, und wird im Revisionsverlauf begründet. Das Fenster (§4.1) bleibt unverändert.
+**Ersatzregel (vorab festgelegt):** Lässt sich die rechtzeitige Verfügbarkeit von GEX_(t−1) für die verwendeten Regimebeobachtungen nicht belegen oder sind wesentliche rückwirkende Revisionen nicht auszuschließen, gilt als Primärdefinition **„Regime ohne GEX-Regel“** (nur VIX/VIX3M und VIX; fehlender VIX oder VIX3M → NEUTRAL). Die Ersatzregel gilt dann **einheitlich für alle Ebenen** (Portfolios, Ebene 1, Zulässigkeit, w̄, deskriptive Auswertungen); eine Mischung (z. B. GEX nur in Ebene 1) ist ausgeschlossen. Die GEX-Variante wird dann Sensitivität. Die Entscheidung fällt vor dem Freeze allein aufgrund dieser Prüfung, ohne Renditeeinsicht, und wird im Revisionsverlauf begründet. Das Fenster (§4.1) bleibt unverändert.
 
 VIX und VIX3M: Herkunft und Revisionsstand der Cboe-Reihen werden ebenfalls dokumentiert (Snapshot, SHA-256).
 
@@ -126,8 +129,8 @@ Für jeden Monat m des Fensters:
 
 1. **Stichtag s_m:** letzter NYSE-Handelstag des Vormonats.
 2. **Regime am Stichtag:** R(s_m) nach §2.2/§2.3. VIX und VIX3M stehen erst nach dem Aktienhandelsschluss von s_m fest.
-3. **Umsetzung:** am **ersten NYSE-Handelstag u_m des Monats m** zum Schlusskurs der jeweiligen Indexreihe (zeitliche Besonderheit EM: §4.3). Die Rendite von u_m selbst gehört noch zum alten (gedrifteten) Portfolio.
-4. **Haltezeitraum H_m:** vom zweiten Handelstag des Monats m bis einschließlich u_(m+1); n_m = Zahl der Handelstage in H_m. Innerhalb von H_m driften die Gewichte mit den Renditen (keine tägliche Rückführung).
+3. **Umsetzung:** am **ersten NYSE-Handelstag u_m des Monats m** zum Schlusskurs **der jeweiligen Indexreihe** (zeitliche Besonderheit EM: §4.3). Die Rendite von u_m selbst gehört noch zum alten (gedrifteten) Portfolio. **Ausführbarkeit:** Liegt am u_m für mindestens einen Baustein des Portfolios wegen einer Kalenderlücke (§4.5, Fallklasse A) kein Schlusswert vor, wird die **gesamte** Umschichtung (alle Bausteine) auf den ersten folgenden NYSE-Handelstag verschoben, an dem für alle Bausteine ein Schlusswert vorliegt; dieser Tag ist dann u_m. Dieselbe Verschiebung gilt für Kontrolle B, A und B′ im selben Portfolio-Vergleich. Verschobene Umschichtungen werden gezählt und berichtet. Für US-Bausteine ist dieser Fall nach dem NYSE-Kalender nicht zu erwarten.
+4. **Haltezeitraum H_m:** vom Handelstag nach u_m bis einschließlich u_(m+1); n_m = Zahl der Handelstage in H_m. Innerhalb von H_m driften die Gewichte mit den Renditen (keine tägliche Rückführung).
 5. **Keine Rückwirkung:** Ein Regimewechsel innerhalb des Monats ändert die Gewichte erst am nächsten Stichtag.
 6. **NEUTRAL am Stichtag:** Zielgewichte der Zeile NEUTRAL.
 
@@ -143,7 +146,18 @@ w̄ hängt nur von der Regimefolge an den Stichtagen und vom Kalender ab, nicht 
 
 **Pflichtbericht:** Für Regelportfolio und Kontrolle B werden je Baustein die realisierten zeitgewichteten Durchschnittsgewichte ŵ_k = (1/N) Σ_t h_k,t (h_k,t = gehaltenes Gewicht zu Beginn von Tag t, N = Zahl der ausgewerteten Haltetage) und die Differenz ŵ_k^Regel − ŵ_k^B berichtet.
 
-**Kontrolle B′ – realisiert gematcht (vorab festgelegte Sensitivität, nie Primärkontrolle):** statische Zielgewichte w′, gleicher Takt und gleiche Kosten wie Kontrolle B, wobei w′ numerisch so bestimmt wird, dass die realisierten Durchschnittsgewichte von B′ denen des Regelportfolios entsprechen (|ŵ_k^B′ − ŵ_k^Regel| ≤ 0,001 für alle k; H21a eindimensional per Bisektion auf w′_MOM ∈ [0, 1]; H21b/c zweidimensional per Fixpunktiteration w′ ← w′ + (ŵ^Regel − ŵ^B′), höchstens 100 Iterationen, sonst „nicht konvergiert“ berichtet). B′ verwendet Renditeinformation zur Bestimmung von w′ und ist deshalb nur Sensitivität. **B′ darf unter keinen Umständen nachträglich zur Primärkontrolle werden**, auch nicht, wenn sie ein günstigeres oder ungünstigeres Ergebnis liefert.
+**Kontrolle B′ – realisiert gematcht (vorab festgelegte Sensitivität, nie Primärkontrolle):** statische Zielgewichte w′ im zulässigen Raum Ω = {w′ : w′_k ∈ [0, 1], Σ_k w′_k = 1}, gleicher Takt, gleiche Ausführbarkeitsregel und gleiche Kosten wie Kontrolle B. Zielgröße: Abstand D(w′) = max_k |ŵ_k^B′(w′) − ŵ_k^Regel|; Toleranz ε = 0,001. B′ verwendet Renditeinformation zur Bestimmung von w′ und ist deshalb nur Sensitivität. **B′ darf unter keinen Umständen nachträglich zur Primärkontrolle werden**, auch nicht, wenn sie ein günstigeres oder ungünstigeres Ergebnis liefert.
+
+*H21a (ein freier Parameter x = w′_MOM, w′_TSY = 1 − x):*
+- **Monotonie:** Für jeden Haltetag t gilt h_MOM,t(x) = x · G_t / (x · G_t + (1 − x) · K_t) mit G_t, K_t > 0 (kumulierte Bruttowertentwicklung von MOM bzw. TSY seit der letzten Umschichtung, einschließlich laufender Kosten nach §5.3 Nr. 3). Die Ableitung nach x ist G_t · K_t / (x · G_t + (1 − x) · K_t)² > 0; h_MOM,t ist also streng monoton steigend in x, und damit auch ŵ_MOM^B′(x) als Mittel über t. (Die Handelskosten am u_m verringern den Portfoliowert, nicht die Gewichtsaufteilung nach der Umschichtung, und ändern die Monotonie nicht.) g(x) = ŵ_MOM^B′(x) − ŵ_MOM^Regel ist damit streng monoton steigend und stetig auf [0, 1].
+- **Existenz:** Ist g(0) > 0 oder g(1) < 0, existiert keine Lösung in Ω; Ergebnis „keine Lösung im zulässigen Raum“, mit g(0) und g(1) berichtet; B′ entfällt.
+- **Verfahren:** Bisektion auf [0, 1], Start mit dem Intervall [0, 1], Abbruch, sobald |g(x)| ≤ ε oder die Intervallbreite ≤ 10⁻⁶ ist, höchstens 60 Halbierungen. Wegen strenger Monotonie ist die Lösung eindeutig.
+
+*H21b/c (drei Bausteine, zwei freie Parameter):*
+- **Grobgitter:** alle w′ ∈ Ω mit Komponenten in Schritten von 0,01 (5.151 Punkte); D(w′) für jeden Punkt.
+- **Verfeinerung:** um den Gitterpunkt mit kleinstem D alle w′ ∈ Ω mit Schrittweite 0,001 innerhalb von ±0,01 je Komponente.
+- **Tie-Break** (mehrere Punkte mit gleichem minimalem D oder mehrere Punkte mit D ≤ ε): Wahl des Punktes mit dem kleinsten euklidischen Abstand zu w̄ (Kontrolle B); verbleibt Gleichstand, lexikografisch kleinstes (w′_MOM, w′_TSY).
+- **Ergebnisklassen (getrennt dokumentiert):** (i) „Lösung innerhalb Toleranz“ (D ≤ ε); (ii) „beste Näherung außerhalb Toleranz“ (min D > ε, berichtet mit D; B′ wird dann nur mit Kennzeichnung ausgewertet); (iii) Mehrdeutigkeit (Zahl der Punkte mit D ≤ ε berichtet). Ein Iterationsverfahren mit möglicher Nichtkonvergenz wird nicht verwendet.
 
 **Kontrolle A (deskriptiv):** 50/50 TSY/MOM bzw. 40/40/20, gleicher Takt, gleiche Kosten.
 **Referenzen (deskriptiv):** TSY allein, MOM allein, breiter US-Markt (§4.2).
@@ -181,7 +195,7 @@ Kann Morningstar das nicht ausreichend belegen, wird **H21a nicht mit dieser Zei
 
 **Datenzugang je Quelle:** Herkunft, Nutzungsrechte, Aktualisierungsweg und Archivierung (Abrufdatum, SHA-256, `PROVENIENZ.md` unter `data/raw/<quelle>/<datum>/`).
 
-**Vollständigkeit für die Portfoliokonstruktion:** Weil die Drift der Gewichte jede Tagesrendite jedes Bausteins benötigt, sind für die Konstruktion der Portfolios **keine fehlenden Bausteinrenditen an NYSE-Handelstagen im Fenster zulässig**; kein Auffüllen, keine Interpolation. Fehlende Werte müssen vor dem Freeze aus einer dokumentierten Quelle geschlossen werden, sonst gilt §9. Fehlendes r_f nach §2.4 wird wie in H20 behandelt (Tag geht nicht in die Sharpe-Berechnung ein, §5.2).
+**Vollständigkeit und fehlende Werte:** Regel in §4.5.
 
 **Nicht verwenden:** `data/market_data.csv` und alle daraus abgeleiteten Dateien (`prepare_data.py` füllt mit `ffill().bfill()`; Befund 01.12.2026).
 
@@ -191,7 +205,13 @@ Keine Einzeltitel-Kürzel in Dokumenten dieses Repos.
 
 **Befund:** Der MSCI Emerging Markets Index wird aus lokalen Schlusskursen berechnet, die überwiegend vor dem US-Handelsschluss liegen; Zeitpunkt und Kurs der Währungsumrechnung in USD sind vor dem Freeze aus der MSCI-Methodik zu belegen. Die EM-Tagesrendite des NYSE-Tags t umfasst damit den Zeitraum von EM-Schluss (t−1) bis EM-Schluss (t), der vor dem US-Schluss von t−1 beginnt.
 
-**Festlegung für die Portfolios (§3.3):** Die Entscheidung des Monats m steht nach dem US-Schluss von s_m fest. Umgeschichtet wird am u_m zum jeweiligen Schlusskurs; der EM-Schluss von u_m liegt nach dem US-Schluss von s_m. Die neuen Gewichte gelten für EM ab der EM-Rendite des zweiten Handelstags von m. Damit verwendet keine Umschichtung Information, die zum Entscheidungszeitpunkt nicht vorlag. Die Rendite eines Bausteins an einem NYSE-Tag bleibt mit seinem eigenen Schlusskurs gerechnet; die Portfoliorendite eines Tages mischt damit Zeiträume, die bei EM einige Stunden früher enden.
+**Prüfmaßstab:** Keine EM-Rendite darf einem Portfolio zugerechnet werden, dessen Gewicht erst nach Beginn dieses Renditeintervalls festgelegt bzw. umgesetzt wurde.
+
+**Festlegung für die Portfolios (§3.3):** Die Entscheidung des Monats m steht nach dem US-Schluss von s_m fest. Der EM-Baustein wird **zum EM-Schluss von u_m** umgeschichtet, die US-Bausteine zum US-Schluss von u_m. Weil u_m ein späterer NYSE-Handelstag als s_m ist (§3.3), liegt der EM-Schluss von u_m nach dem US-Schluss von s_m. Die neuen EM-Gewichte gelten ab der EM-Rendite des Handelstags nach u_m, deren Intervall am EM-Schluss von u_m beginnt – also erst, nachdem die neuen Gewichte umgesetzt sind. Damit ist der Prüfmaßstab erfüllt.
+
+**Verbindliche Implementierungsbedingung:** Die Auswertung muss diese bausteinspezifische Konvention umsetzen (EM zum EM-Schluss, US-Bausteine zum US-Schluss). Eine gemeinsame Umschichtung aller Bausteine erst zum US-Schluss von u_m ist **nicht** dieselbe Regel und unzulässig. Für die NAV-Rekursion (§5.3 Nr. 3) wird die Umschichtung tagesgenau am u_m verbucht; die Zeitdifferenz zwischen EM- und US-Schluss innerhalb desselben Tages wird nicht gesondert modelliert (Indexebene).
+
+Die Rendite eines Bausteins an einem NYSE-Tag bleibt mit seinem eigenen Schlusskurs gerechnet; die Portfoliorendite eines Tages mischt damit Zeiträume, die bei EM einige Stunden früher enden.
 
 **Festlegung für Ebene 1 (§5.1):** Für d_t = r_EM,t − r_TSY,t wird das Regime-Label **R_(t−2)** statt R_(t−1) verwendet (konservative Verschiebung um einen NYSE-Handelstag), weil die EM-Rendite von Tag t vor dem Feststehen von R_(t−1) beginnt.
 
@@ -216,14 +236,32 @@ Keine Einzeltitel-Kürzel in Dokumenten dieses Repos.
 
 **Folge für die Einordnung:** Für die Jahre 2018–2025 (und 2026 bis zum Fensterende) ist keine Out-of-Sample-Aussage möglich.
 
+### 4.5 Kalender und fehlende Werte (alle Bausteine; besonders H21c)
+
+Zeitachse bleibt der NYSE-Kalender (§2.1). Für jeden Baustein k und jeden NYSE-Handelstag t im Fenster wird vor dem Freeze **nur anhand des Vorhandenseins von Indexständen und der Kalenderdokumentation des Indexanbieters**, ohne Renditeeinsicht, festgestellt, ob ein Schlusswert P_k,t vorliegt. Fehlt er, wird der Fall genau einer Klasse zugeordnet:
+
+| Klasse | Definition | Nachweis | Behandlung |
+|---|---|---|---|
+| **A – Kalenderlücke** | Der Indexanbieter berechnet an diesem Tag regulär keinen Indexstand (z. B. weil die maßgeblichen Börsen geschlossen sind) | Kalender- bzw. Feiertagsdokumentation des Anbieters | Für die **Portfolio-NAV**: keine neue Bewertung des Bausteins; sein Wert bleibt bis zum nächsten vorliegenden Schlusswert unverändert, und die nächste Rendite wird vom letzten vorliegenden Schlusswert aus berechnet (r_k über das gesamte Intervall, einmal verbucht). Das ist keine Nullrendite-Annahme über einen gehandelten Markt, sondern die Abbildung eines nicht bewerteten Zeitraums. **Für Ebene 1**: d_t ist an diesem Tag und am Tag des nächsten Schlusswerts **fehlend** (keine mehrtägige Rendite in Tagesdifferenzen); Behandlung nach §5.1. **Für Umschichtungen**: Ausführbarkeitsregel §3.3 Nr. 3. |
+| **B – Datenfehler** | Der Anbieter berechnet an diesem Tag regulär einen Stand, er fehlt aber in der Quelle | Abgleich mit Anbieterkalender | Schließen aus einer zweiten dokumentierten Quelle (z. B. Anbieter-Factsheet, Datenanbieter) mit Provenienz; **kein** Auffüllen, keine Interpolation. Nicht schließbar → Abbruch für die betroffene Hypothese (§9). |
+| **C – historische/methodische Lücke** | Ein Stand ist für einen Zeitraum aus der verfügbaren Historie nicht rekonstruierbar (z. B. vor Beginn der Berechnung, Methodikbruch ohne Verkettung) | Anbieterdokumentation | Kein Auffüllen; betrifft die Lücke das Fenster, Abbruch für die betroffene Hypothese (§9); **keine** Verkürzung des Fensters nach Sichtung. |
+
+- Für Kalenderlücken der Klasse A ist vor dem Freeze zu belegen, wie der Anbieter an Tagen verfährt, an denen nur ein Teil der Märkte geschlossen ist (z. B. Berechnung mit unveränderten Kursen geschlossener Märkte und aktuellen Wechselkursen). Ein an solchen Tagen veröffentlichter Stand ist eine reguläre Beobachtung, keine Lücke.
+- Anzahl und Lage aller Fälle je Klasse und Baustein werden im Laufprotokoll dokumentiert und im Ergebnis berichtet.
+- US-Bausteine (TSY, MOM, SC): Kalenderlücken an NYSE-Handelstagen sind nicht zu erwarten; tritt eine auf, wird sie nach derselben Tabelle behandelt und gesondert begründet.
+- **r_f:** Regel aus §2.4 (Fortschreibung höchstens 5 Tage). Tage ohne r_f gehen für **beide** Portfolios nicht in die Sharpe-Berechnung ein (§5.2); die NAV-Rekursion ist davon nicht betroffen, weil r_f nicht in die Portfoliorendite eingeht.
+
 ## 5. Hypothesen, Prüfebenen und Erfolgskriterium
 
 ### 5.1 Ebene 1 – Regimeabhängigkeit der Renditedifferenz (Voraussetzung; berichtet, nicht entscheidend)
 
 - **Reihe:** primär d_t = r_MOM,t − r_TSY,t über alle NYSE-Handelstage des Renditefensters in chronologischer Reihenfolge; sekundär d_t = r_SC,t − r_TSY,t (H21b) und d_t = r_EM,t − r_TSY,t (H21c, Label nach §4.3).
 - **Label:** R_(t−1) (Tagesregime des Vortags nach §2.2/§2.3); für EM R_(t−2).
-- **Modell:** d_t = Σ_R β_R · 1{Label_t = R} + e_t mit je einem Dummy für jedes vorkommende Regime einschließlich NEUTRAL und nicht zulässiger Regime, ohne Konstante; OLS.
-- **Kovarianz:** Newey-West (Bartlett-Kern), Lag 10 Handelstage (endgültig beim Freeze); fehlende d_t gehen nicht in die Schätzgleichungen ein, ihr Beitrag zur Score-Reihe wird auf null gesetzt, ohne die Zeitachse zu verkürzen (Lags in NYSE-Handelstagen).
+- **Modell:** d_t = x_t′β + e_t, x_t = Vektor der Dummies 1{Label_t = R} für jedes vorkommende Regime einschließlich NEUTRAL und nicht zulässiger Regime, ohne Konstante.
+- **Zeitachse und fehlende Werte (exakt):** t = 1 … T indiziert **alle** NYSE-Handelstage des Renditefensters (§2.1), auch Tage ohne d_t. a_t = 1, wenn d_t vorliegt, sonst 0. Fehlende d_t entstehen in H21 nur aus Kalenderlücken der Klasse A (§4.5) oder fehlenden Labels; Klassen B und C führen zum Abbruch und kommen in einer Auswertung nicht vor.
+- **Schätzung:** β̂ = (Σ_t a_t x_t x_t′)⁻¹ Σ_t a_t x_t d_t (OLS über die vorhandenen Tage).
+- **Score-Reihe:** u_t = a_t · x_t · ê_t mit ê_t = d_t − x_t′β̂ für a_t = 1 und u_t = 0 für a_t = 0; die Reihe hat stets die Länge T und behält die Kalenderpositionen.
+- **Kovarianz:** Newey-West mit Bartlett-Kern, Lag L_NW = 10 NYSE-Handelstage (endgültig beim Freeze): Ŝ = Γ̂_0 + Σ_(j=1…L_NW) (1 − j/(L_NW + 1)) (Γ̂_j + Γ̂_j′), Γ̂_j = (1/T) Σ_(t=j+1…T) u_t u_(t−j)′; Q̂ = (1/T) Σ_t a_t x_t x_t′; V̂(β̂) = (1/T) · Q̂⁻¹ Ŝ Q̂⁻¹. Der Lag j bezeichnet damit immer j NYSE-Handelstage Abstand, unabhängig von fehlenden Werten. Die Implementierung muss diese Formel auf der unverkürzten Reihe umsetzen; ein Standard-HAC-Aufruf auf einer vorher um fehlende Tage verkürzten Reihe ist unzulässig.
 - **Test:** Wald-Test H0: alle β_R der zulässigen Regime gleich (m − 1 Freiheitsgrade); NEUTRAL und nicht zulässige Regime sind Störparameter. **Zulässig** ist ein Regime mit mindestens 250 Handelstagen im Fenster; die Regimehäufigkeiten werden vor dem Freeze ohne Renditeeinsicht berechnet.
 - **Niveau:** primärer Ebene-1-Test α = 0,05; sekundäre Ebene-1-Tests Holm über zwei Tests; nur bei m ≥ 2.
 
@@ -239,6 +277,7 @@ Ebene 1 prüft nur die Prämisse und sagt nichts darüber, ob die Gewichte in §
 
 1. **Datenbasis:** die chronologische Reihe der Tripel z_t = (p_t^Regel, p_t^B, r_f,t), t = 1 … T. Gewichte und Kosten sind in p_t bereits enthalten und werden nicht gesondert resampelt.
 2. **Was geschätzt wird:** die Stichprobenverteilung der Sharpe-Differenz der **beiden historisch realisierten Strategierenditen** unter der Annahme, dass deren gemeinsamer Renditeprozess stationär und schwach abhängig ist – bedingt auf die tatsächlich eingetretene Gewichtungsfolge. Weil nur fertige Portfoliorenditen resampelt werden, entstehen an Blockgrenzen keine Gewichtskonstellationen, die nicht aus der Historie hervorgegangen sind.
+   **Grenzen der Aussage (verbindlich im Ergebnisbericht zu nennen):** (a) Variante A sagt nichts darüber, wie sich die Regel bei anderen möglichen Regimefolgen und den daraus folgenden Gewichtungsverläufen verhalten hätte; die Aussage ist auf die historisch realisierte Gewichtungsfolge begrenzt. (b) Die Stationaritätsannahme ist bei einer Strategie, deren Exposure systematisch mit dem Marktregime wechselt, nicht selbstverständlich; sie wird als Einschränkung genannt. (c) Aus diesem Bootstrap allein wird keine Aussage über eine allgemeine Reproduzierbarkeit des Vorteils abgeleitet.
 3. **Resampling:** stationärer Bootstrap (Politis/Romano) mit zirkulärer Fortsetzung (Index T+1 ≙ 1). Startindex gleichverteilt auf {1 … T}; nach jedem gezogenen Tag mit Wahrscheinlichkeit 1/L ein neuer gleichverteilter Startindex, sonst der Folgetag; **L = 21 Handelstage** (≈ ein Haltemonat). Gemeinsame Indexziehung für alle drei Komponenten des Tripels. Jede Replikation hat Länge T.
 4. **Replikationen und Zufallszahlen:** B = 10.000; `numpy.random.Generator(PCG64)` mit Seed 20261201; Reihenfolge der Ziehungen: Replikation 1 … B, innerhalb einer Replikation erst Startindex, dann je Schritt ein gleichverteilter Wert in [0, 1) für die Neustart-Entscheidung und bei Neustart ein Startindex. Bibliotheksversion im Freeze-Commit.
 5. **Bootstrap-Statistik:** T*_b = SR_Regel* − SR_B* in Replikation b nach der Sharpe-Definition oben.
@@ -264,12 +303,20 @@ Eine Hypothese gilt nur dann als **positiv**, wenn **alle** Bedingungen erfüllt
 3. **Kosten (Modellannahmen, identisch für Regelportfolio und Kontrolle B, vorab festgelegt):**
    - **Umschlag** am Umsetzungstag u_m: TO_m = ½ · Σ_k |w_k,neu − h_k,alt|, mit w_k,neu = Zielgewicht nach Umschichtung und h_k,alt = gedriftetes Gewicht unmittelbar vor der Umschichtung (nach der Rendite von u_m). Ein vollständiger Wechsel von einem Baustein in einen anderen ergibt TO = 1 (100 % einseitiger Umschlag).
    - **Handelskosten:** 0,10 % · TO_m des Portfoliowerts, belastet am u_m (Spreads und Handelskosten, Vorschlag).
-   - **Laufende Kosten:** 0,30 Prozentpunkte p. a. je Faktorbaustein, täglich als 0,003 · Δ_t / 365 auf dessen gehaltenes Gewicht (TER-Größenordnung, Vorschlag).
+   - **Laufende Kosten:** 0,30 Prozentpunkte p. a. je Baustein (TSY, MOM, SC, EM), identisch in Regelportfolio und allen Kontrollen (TER-Größenordnung, Vorschlag).
+   - **Tägliche NAV-Rekursion (verbindliche Rechenreihenfolge, multiplikativ):** Bausteinwerte V_k,t, Portfoliowert P_t = Σ_k V_k,t, Start P_0 = 1 mit V_k,0 = Zielgewicht · P_0. Für jeden NYSE-Handelstag t:
+     1. Rendite: V_k,t ← V_k,(t−1) · (1 + r_k,t) (bei Kalenderlücke Klasse A: r_k,t = 0 an diesem Tag, die Intervallrendite wird am Tag des nächsten Schlusswerts verbucht, §4.5);
+     2. laufende Kosten: V_k,t ← V_k,t · (1 − 0,003 · Δ_t / 365), Δ_t wie §2.4;
+     3. P_t^vor = Σ_k V_k,t;
+     4. nur an Umschichtungstagen u_m: h_k,alt = V_k,t / P_t^vor; TO_m nach obiger Formel; P_t = P_t^vor · (1 − 0,001 · TO_m); V_k,t ← w_k,neu · P_t;
+        an allen anderen Tagen: P_t = P_t^vor;
+     5. tägliche Nettorendite p_t = P_t / P_(t−1) − 1.
+     Bei Bausteinen, die kein Gewicht tragen (w = 0), entfallen Schritte 1 und 2 rechnerisch. Die Startbelegung am ersten Umsetzungstag erzeugt keine Handelskosten (gleich für alle Portfolios).
    - Diese Werte sind **pauschale Vergleichsannahmen** und ersetzen keine Kostenanalyse konkreter Produkte (TER, Spreads, Tracking-Differenzen unterscheiden sich je Produkt). Sie werden nach dem Freeze nicht geändert; tatsächliche Produktkosten werden gegebenenfalls später gesondert dokumentiert.
 4. **Schutzkriterium Extremrisiko (Punktschätzer, ohne Inferenz):** maximaler Drawdown und 1-%-Quantil der Tagesnettorendite des Regelportfolios nicht schlechter als bei Kontrolle B.
 5. **Schutzkriterium Robustheit (nur Vorzeichen, ohne Inferenz):** ΔS bleibt positiv (a) in der Variante „Regime ohne GEX-Regel“ (bzw. mit GEX-Regel, falls nach §2.3 die Variante ohne GEX primär ist) und (b) im Teilfenster ab Live-Beginn der spätesten Reihe nach heutiger Methodik (§4.2).
 
-**Ergebnisformulierungen:** „Die regimegesteuerte Gewichtung schlägt die zielgewicht-gematchte statische Mischung nach Kosten (Indexebene, historische Evaluation einer dateninformiert ausgewählten Forschungsfrage)“ bzw. „kein belastbarer Nachweis“ (ausdrücklich nicht „widerlegt“). Die realisierten Durchschnittsgewichte und das Ergebnis gegen B′ (§3.4) werden in jedem Fall daneben berichtet.
+**Ergebnisformulierungen:** „Die regimegesteuerte Gewichtung schlägt die zielgewicht-gematchte statische Mischung nach Kosten (Indexebene, historische Evaluation einer dateninformiert ausgewählten Forschungsfrage, bedingt auf die historisch realisierte Gewichtungsfolge)“ bzw. „kein belastbarer Nachweis“ (ausdrücklich nicht „widerlegt“). Die realisierten Durchschnittsgewichte und das Ergebnis gegen B′ (§3.4) werden in jedem Fall daneben berichtet.
 
 ## 6. Weitere Auswertungen (ändern die Entscheidung nicht)
 
@@ -298,7 +345,7 @@ Kein Ergebnis aus §6 darf eine Festlegung aus §§3–5 ersetzen; insbesondere 
 
 **Formale DSR-Kandidaten:** **3** (je ein Regelportfolio H21a, H21b, H21c gegen seine Kontrolle B). Ebene-1-Tests, Kontrollen A und B′, Referenzen und Sensitivitäten zählen nicht. Stand vor H21: der zum Freeze-Zeitpunkt eingefrorene Bestand (Stand im H20-Entwurf: 42 laut `H4_makro_achse.md`, Z. 82; zuzüglich H18 und H20, falls vorher eingefroren). Nach H21: Bestand + 3. Primär- und Sekundärfamilie und der DSR-Zähler sind getrennte Größen.
 
-**Vorgelagerte explorative Auswahl (dokumentiert, nicht als künstliche Erhöhung von n_trials):** Bevor H21 formuliert wurde, wurden am 01.12.2026 im Chat folgende Alternativen betrachtet (nur Jahres- bzw. annualisierte Werte):
+**Vorgelagerte explorative Suche (getrennt von den formalen Kandidaten ausgewiesen):** Bevor H21 formuliert wurde, wurden am 01.12.2026 im Chat folgende Alternativen betrachtet (nur Jahres- bzw. annualisierte Werte):
 
 | Betrachtung | Alternativen |
 |---|---|
@@ -308,7 +355,21 @@ Kein Ergebnis aus §6 darf eine Festlegung aus §§3–5 ersetzen; insbesondere 
 | Vier-Komponenten-Mischungen World/TSY/MinVol/Momentum | 7 ausgewählte Kombinationen |
 | Ergebnis der Auswahl | Momentum als Gegenstück (niedrigste Korrelation der Jahresrenditen zu TSY: 0,68) |
 
-**Interpretation:** Ein berichteter DSR-Wert für H21 darf nicht so gelesen werden, als sei TSY + MOM vor Sichtung historischer Daten ausgewählt worden. Die Aufstellung wird im Ergebnisbericht neben dem DSR wiedergegeben. Varianten (andere Gewichte, andere Bausteine, Kombination H21b+c, andere Takte, optimierte Zuordnungen, andere Regionen) sind nur als neue, separat nummerierte Hypothesen zulässig.
+Gezählte explorative Konfigurationen: 7 betrachtete Alternativindizes + 5 Zwei-Komponenten-Mischungen + 66 Drei-Komponenten-Mischungen + 7 Vier-Komponenten-Mischungen = **85**. Diese Konfigurationen sind stark korreliert (gemeinsame Indizes, überlappende Gewichte, nur acht Jahreswerte); ihre effektive Zahl unabhängiger Versuche ist nicht bekannt und liegt vermutlich deutlich darunter.
+
+**Berücksichtigung bei der DSR-Einordnung (vorab festgelegt):** Der DSR für H21a (und deskriptiv für H21b/c) wird für **drei effektive Versuchszahlen** berichtet:
+
+| Szenario | n_trials | Begründung |
+|---|---|---|
+| N_formal | Bestand + 3 | nur die präregistrierten H21-Kandidaten |
+| N_mittel | Bestand + 3 + 7 | zusätzlich je ein Versuch für jeden der 7 betrachteten Alternativindizes (Wahl des Gegenstücks als eigentliche Selektionsentscheidung; Mischungen desselben Index nicht gesondert) |
+| N_hoch | Bestand + 3 + 85 | konservative Obergrenze: jede explorative Konfiguration als eigener Versuch |
+
+- Die Varianz der Sharpe-Quotienten über Versuche, die der DSR benötigt, wird nach der in `regime-test` für den DSR verwendeten Konvention bestimmt; diese wird beim Freeze mit Belegstelle festgehalten. Für die explorativen Konfigurationen liegen keine Tages-Sharpe-Quotienten vor; sie gehen nur über n_trials ein.
+- **Kennzeichnung:** Der DSR ist für H21 eine **unvollständige Selektionskorrektur**. Keines der drei Szenarien ist als zutreffende effektive Versuchszahl belegt; berichtet werden alle drei, ohne nachträgliche Auswahl des günstigsten.
+- Die Primärtestregel (§5.2) bleibt davon unberührt; der DSR ist keine Bedingung des positiven Ergebnisses in §5.3.
+
+**Interpretation:** Ein berichteter DSR-Wert für H21 darf nicht so gelesen werden, als sei TSY + MOM vor Sichtung historischer Daten ausgewählt worden. Die Aufstellung wird im Ergebnisbericht neben den drei DSR-Werten wiedergegeben. Varianten (andere Gewichte, andere Bausteine, Kombination H21b+c, andere Takte, optimierte Zuordnungen, andere Regionen) sind nur als neue, separat nummerierte Hypothesen zulässig.
 
 ## 8. Was aus einem Ergebnis folgen darf
 
@@ -324,7 +385,8 @@ Kein Ergebnis aus §6 darf eine Festlegung aus §§3–5 ersetzen; insbesondere 
 - **EM-Zeitstempel** (§4.3) nicht belegt → H21c wird nicht eingefroren.
 - Eine Reihe aus §4.2 nicht mit dokumentierter Herkunft und geklärten Nutzungsrechten beschaffbar → kein Freeze für die betroffene Hypothese.
 - Renditebasis weder vereinheitlicht noch quantifiziert (§4.2) → kein Freeze.
-- Fehlende Bausteinrenditen an NYSE-Handelstagen im Fenster, die nicht aus dokumentierter Quelle geschlossen werden können (§4.2) → kein Freeze für die betroffene Hypothese. Fehlende r_f-Werte über 0,5 % der Handelstage oder über 5 aufeinanderfolgende Handelstage (nach Fortschreibung) → kein Freeze.
+- Fehlende Indexstände der Klasse B (Datenfehler), die nicht aus einer zweiten dokumentierten Quelle geschlossen werden können, oder Lücken der Klasse C im Fenster (§4.5) → kein Freeze für die betroffene Hypothese. Fälle, die keiner Klasse eindeutig zugeordnet werden können, gelten als Klasse B.
+- Behandlung teilweise geschlossener Märkte durch den Indexanbieter nicht belegt (§4.5) → kein Freeze für H21c. Fehlende r_f-Werte über 0,5 % der Handelstage oder über 5 aufeinanderfolgende Handelstage (nach Fortschreibung) → kein Freeze.
 - Weniger als zwei Regime mit mindestens 250 Handelstagen → Ebene 1 nur deskriptiv; Ebene 2 bleibt zulässig, da sie nicht nach Regimen aufteilt.
 - Runde 2 nicht abgeschlossen und ausgewertet → kein Freeze.
 
@@ -339,11 +401,14 @@ Kein Ergebnis aus §6 darf eine Festlegung aus §§3–5 ersetzen; insbesondere 
 
 - [ ] Methodische Reviews abgeschlossen (vor Beginn der Datenbeschaffung)
 - [ ] Morningstar-Historie nach §4.2 (fünf Nachweise) belegt oder TSY-Reihe vor dem Freeze ersetzt
-- [ ] GEX-Verfügbarkeit, Revisionen und Provenienz nach §2.3 geprüft; Primärdefinition (mit oder ohne GEX-Regel) festgelegt
-- [ ] H21c: EM-Zeitstempel und Währungsumrechnung belegt (§4.3), sonst H21c nicht einfrieren
+- [ ] GEX-Verfügbarkeit, Revisionen und Provenienz nach §2.3 für **alle** verwendeten Regimebeobachtungen geprüft; Primärdefinition (mit oder ohne GEX-Regel) einheitlich für alle Ebenen festgelegt
+- [ ] H21c: EM-Zeitstempel und Währungsumrechnung belegt (§4.3); Implementierung mit bausteinspezifischem Umschichtungszeitpunkt; sonst H21c nicht einfrieren
+- [ ] Fehlende Indexstände je Baustein nach §4.5 klassifiziert (A/B/C), dokumentiert und – soweit Klasse B – aus zweiter Quelle geschlossen; Anbieterverhalten bei teilweise geschlossenen Märkten belegt
+- [ ] B′-Verfahren (§3.4) implementiert wie spezifiziert; NAV-Rekursion (§5.3 Nr. 3) und HAC auf unverkürzter Kalenderachse (§5.1) im Skript umgesetzt
+- [ ] DSR-Konvention (Varianz der Versuchs-Sharpe-Quotienten) mit Belegstelle; drei n_trials-Szenarien (§7) festgehalten
 - [ ] Runde 2 abgeschlossen und ausgewertet; Reihenfolge gegenüber H5/H6, H18, Phase 4, H19, H20 von Axel festgelegt
 - [ ] Vorannahmen in §3.1/§3.2 mit Literatur belegt oder nach Streichregel gesetzt
-- [ ] Datenquellen nach §4.2 belegt; Snapshots + SHA-256 + `PROVENIENZ.md`; keine fehlenden Bausteinrenditen; Renditebasis vereinheitlicht oder δ quantifiziert; MSCI-USA-Abdeckung belegt
+- [ ] Datenquellen nach §4.2 belegt; Snapshots + SHA-256 + `PROVENIENZ.md`; Renditebasis vereinheitlicht oder δ quantifiziert; MSCI-USA-Abdeckung belegt
 - [ ] Kalendergrenzen nach §4.1 bestimmt; Regime an allen Stichtagen, Regimehäufigkeiten und w̄ für Kontrolle B ohne Renditeeinsicht berechnet und festgeschrieben
 - [ ] Newey-West-Lag, Bootstrap-Parameter (L, B, Seed, Bibliotheksversion) bestätigt; Skript-SHA-256 im Freeze-Commit
 - [ ] Variante B des Bootstraps vollständig spezifiziert oder gestrichen
