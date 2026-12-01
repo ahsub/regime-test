@@ -21,7 +21,7 @@ Architektur analog H18/H19. Vor dem Einfrieren darf dieses Dokument überarbeite
 
 **Revisionen:**
 - H20.0 (01.12.2026): Erstfassung.
-- H20.1 (01.12.2026, Review ChatGPT vom 01.12.2026): (1) zweistufiges Prüfkonzept – Regimeabhängigkeit (Ebene 1) getrennt von geplanten Vergleichen innerhalb der Regime (Ebene 2) mit vorab festgelegtem risikoadjustiertem Erfolgskriterium, wirtschaftlicher Mindestgröße und eigener Mehrfachtestregel; Entscheidung „risikoadjustiert primär“ vor dem Freeze getroffen (Abschnitt 3); (2) GEX primär um einen Handelstag verzögert (Abschnitt 2); (3) n_trials-Stand vorher/nachher ausgewiesen, DSR-Zähler und Holm-Korrektur getrennt (Abschnitt 7); (4) Datenherkunft unverändert streng; (5) Definition „positives Ergebnis“ als einzige zulässige Grundlage für SUITE №79 (Abschnitt 8).
+- H20.1 (01.12.2026, Review ChatGPT vom 01.12.2026; ergänzt nach Axels Abnahmekriterien: Abgrenzung H18/H19 mit Belegstellen, ausdrückliches Verbot nachträglicher Auswahl, Abschnitt 6/7): (1) zweistufiges Prüfkonzept – Regimeabhängigkeit (Ebene 1) getrennt von geplanten Vergleichen innerhalb der Regime (Ebene 2) mit vorab festgelegtem risikoadjustiertem Erfolgskriterium, wirtschaftlicher Mindestgröße und eigener Mehrfachtestregel; Entscheidung „risikoadjustiert primär“ vor dem Freeze getroffen (Abschnitt 3); (2) GEX primär um einen Handelstag verzögert (Abschnitt 2); (3) n_trials-Stand vorher/nachher ausgewiesen, DSR-Zähler und Holm-Korrektur getrennt (Abschnitt 7); (4) Datenherkunft unverändert streng; (5) Definition „positives Ergebnis“ als einzige zulässige Grundlage für SUITE №79 (Abschnitt 8).
 
 ## 1. Fragestellung
 
@@ -137,6 +137,8 @@ Vorab festgelegt, je Regime und für PUT, BXM, SPX-TR und T-Bill:
 
 ## 6. Zulässigkeit einzelner Regime (vor dem Freeze anwendbar ohne Renditeeinsicht)
 
+**Keine nachträgliche Auswahl:** Jedes Regime, das die 250-Tage-Regel erfüllt, wird in Ebene 1 und Ebene 2 mit allen vier Paaren ausgewertet und berichtet, unabhängig vom Ergebnis. Es werden keine Regime, Paare, Kennzahlen, Fenster oder Schwellen nach Sichtung von Renditen ausgewählt, zusammengelegt oder weggelassen. Ebene-2-Kennzahl ist ausschließlich ΔS_R; alle anderen Kennzahlen sind deskriptiv.
+
 - Ein Regime geht nur in Ebene 1 und Ebene 2 ein, wenn es im Evaluationsfenster mindestens **250 Handelstage** umfasst. Kleinere Regime werden nur deskriptiv berichtet.
 - Die Regimehäufigkeiten dürfen vor dem Freeze berechnet werden, weil sie nur aus VIX, VIX3M und GEX entstehen und keine Renditen von PUT, BXM, SPX-TR oder T-Bill enthalten. Ihre Berechnung wird mit Datum im Laufprotokoll vermerkt. Damit steht auch die genaue Zahl der Vergleiche von Ebene 2 vor dem Freeze fest.
 
@@ -156,7 +158,14 @@ Vorab festgelegt, je Regime und für PUT, BXM, SPX-TR und T-Bill:
 | H20 Ebene 2 | + höchstens 16 (genaue Zahl nach Abschnitt 6) | Abschnitt 3.2 |
 | **nach H20** | **mindestens 46, höchstens 62** | |
 
-- H18 und H19 (geparkte Entwürfe) sind im Stand 42 nicht enthalten. Soweit sie zur kumulierten Familie gehören, werden sie beim Freeze gesondert hinzugerechnet; der dann gültige Stand wird im Freeze-Commit dokumentiert.
+**Abgrenzung H18/H19:** Beide sind geparkte Entwürfe und im Stand 42 nicht enthalten.
+
+| Entwurf | eigene Angabe | zählt ab |
+|---|---|---|
+| H18 Vol-Skalierung | 1 Kandidat (`H18_vol_skalierung_ENTWURF.md`, Abschnitt 8, Z. 76) | ihrem Freeze |
+| H19 Kursregime-Benchmark | 1 Kandidat (`H19_financial_dynamics_benchmark_ENTWURF.md`, Abschnitt 8, Branch `h19-financial-dynamics-entwurf`) | ihrem Freeze |
+
+Werden H18 und H19 vor H20 eingefroren, beträgt der Stand nach H20 mindestens 48 und höchstens 64. Maßgeblich ist der zum Freeze-Zeitpunkt von H20 tatsächlich eingefrorene Bestand; er wird im Freeze-Commit mit Belegstellen dokumentiert. Hinweis: Der H19-Entwurf nennt als Quelle für den Stand 42 `docs/literatur/README.md`; richtig ist `H4_makro_achse.md`, Z. 82 (Korrektur beim Review von H19).
 - Varianten (andere Indizes wie PUTY/BXMD, andere Fenster, andere Regimeschwellen, Monats- statt Tagesrenditen, andere Schwellen in 3.3) sind **keine** freien Alternativen, sondern nur als neue, separat nummerierte Hypothesen zulässig.
 
 ## 8. Was aus einem Ergebnis folgen darf
