@@ -1,6 +1,6 @@
 # H21 – Nachweisstand Morningstar-Historie (§4.2) und GEX (§2.3)
 
-**Stand:** 02.12.2026, Rev. 2 (Korrekturen nach Review des Commits `4d736b5`) · **Bezug:** H21.5 (Prüf-Branch `h21-faktorrotation-entwurf`, Commit `5debe94`) · **Status:** Arbeitsdokument, kein Teil der Präregistrierung, keine Freeze-Entscheidung
+**Stand:** 02.12.2026, Rev. 3 (Rev. 2: Korrekturen nach Review des Commits `4d736b5`; Rev. 3: Versionsbezug aktualisiert) · **Bezug:** H21.6 (Prüf-Branch `h21-faktorrotation-entwurf`, Commit `1ae4e6d`; Präregistrierungstext von H21.6 nach diesem Commit nur im Revisionseintrag präzisiert) · **Status:** Arbeitsdokument, kein Teil der Präregistrierung, keine Freeze-Entscheidung
 
 **Abgrenzung (Stand dieses Dokuments):**
 - keine GEX-Werte ausgewertet (nur Prüfsummenvergleich, §2.2);
