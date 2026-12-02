@@ -1,6 +1,6 @@
 # H21 – Nachweisstand Morningstar-Historie (§4.2) und GEX (§2.3)
 
-**Stand:** 02.12.2026, Rev. 4 (Rev. 2: Korrekturen nach Review des Commits `4d736b5`; Rev. 3: Versionsbezug aktualisiert; Rev. 4: Versandnachweis §6) · **Bezug:** H21.6 (Prüf-Branch `h21-faktorrotation-entwurf`, Commit `1ae4e6d`; Präregistrierungstext von H21.6 nach diesem Commit nur im Revisionseintrag präzisiert) · **Status:** Arbeitsdokument, kein Teil der Präregistrierung, keine Freeze-Entscheidung
+**Stand:** 02.12.2026, Rev. 5 (Rev. 2: Korrekturen nach Review des Commits `4d736b5`; Rev. 3: Versionsbezug aktualisiert; Rev. 4: Versandnachweis §6; Rev. 5: Reihenfolge in §5 als historischer Ablauf präzisiert) · **Bezug:** H21.6 (Prüf-Branch `h21-faktorrotation-entwurf`, Commit `1ae4e6d`; Präregistrierungstext von H21.6 nach diesem Commit nur im Revisionseintrag präzisiert) · **Status:** Arbeitsdokument, kein Teil der Präregistrierung, keine Freeze-Entscheidung
 
 **Abgrenzung (Stand dieses Dokuments):**
 - keine GEX-Werte ausgewertet (nur Prüfsummenvergleich, §2.2);
@@ -123,7 +123,7 @@ Festgelegt von Axel nach Empfehlung des Reviewers (ChatGPT, 02.12.2026):
 2. **GEX:** zuerst Provenienzanfrage an SqueezeMetrics (Abschnitt 4). Formaler Auslöser der vorab festgelegten Ersatzregel (§2.3 der Präregistrierung) ist allein, dass die rechtzeitige Verfügbarkeit von GEX_(t−1) für die verwendeten Regimebeobachtungen nicht belegt werden kann oder wesentliche rückwirkende Revisionen nicht auszuschließen sind. Die Frage Originalstand gegenüber Rekonstruktion dient der Klärung dieser beiden Punkte und ist kein eigener Auslöser. Tritt ein Auslöser ein, gilt die Ersatzregel: Primärdefinition „Regime ohne GEX-Regel“ für alle Ebenen, GEX-Variante als gekennzeichnete Sensitivität. Keine Auswahl anhand von Ergebnissen.
 3. **Dieses Dokument:** reiner Dokumentations-Commit auf dem Prüf-Branch `h21-faktorrotation-entwurf`; kein Merge nach `main`, kein Freeze.
 
-**Reihenfolge:** (1) Commit dieses Dokuments → (2) Versand beider Anfragen (durch Axel) → (3) Antworten dokumentieren und an den Anforderungen aus §2.3 und §4.2 der Präregistrierung bewerten → (4) erst danach die offenen Datenquellenpunkte der Freeze-Checkliste (§11) entscheiden.
+**Ursprünglich geplante Reihenfolge:** (1) Dokumentations-Commit der damaligen Fassung (erfolgt mit `4d736b5`) → (2) Versand beider Anfragen → (3) Antworten dokumentieren und an den Anforderungen aus §2.3 und §4.2 der Präregistrierung bewerten → (4) erst danach die offenen Datenquellenpunkte der Freeze-Checkliste (§11) entscheiden. Der tatsächliche Versand ist in Abschnitt 6 dokumentiert; spätere Revisionen dieses Dokuments (Rev. 2–4) entstanden teils nach dem Versand.
 
 **Optional:** weitere GEX-Abzüge in größeren Abständen (z. B. monatlich bis zum Freeze) mit demselben Prüfsummenverfahren, um das Beobachtungsfenster für Revisionen zu verlängern.
 
